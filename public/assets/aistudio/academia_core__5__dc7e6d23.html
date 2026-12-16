@@ -1,0 +1,3404 @@
+<!DOCTYPE html><html lang="pt"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia Core — Plataforma de Aulas Online</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00666C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C4FBFF',
+        'on-primary-container': '#002022',
+        'secondary': '#575C82',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E7E9FB',
+        'on-secondary-container': '#292E51',
+        'tertiary': '#7B5500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEED9',
+        'on-tertiary-container': '#432C00',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#432C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F6FAFA',
+        'on-background': '#171C1D',
+        'surface': '#F6FAFA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F4',
+        'surface-container': '#EAEFEF',
+        'surface-container-high': '#E4E9E9',
+        'on-surface': '#171C1D',
+        'on-surface-variant': '#3D494A',
+        'outline': '#6D797A',
+        'outline-variant': '#BCC9CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Text"', 'sans-serif'],
+        'headline': ['"Crimson Text"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <!-- MELHORIAS: cabeçalho -->
+  <meta name="description" content="Academia Core: disciplinas, aulas, quizzes, trabalhos e notas numa só plataforma.">
+  <meta name="theme-color" content="#1f2937">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <style>
+    :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .mx-btn{font:600 13px system-ui,sans-serif;background:#fff;color:#111827;border:1px solid #9ca3af;border-radius:8px;padding:9px 12px;cursor:pointer}
+    #mx-top{position:fixed;right:12px;bottom:12px;z-index:50;display:none}
+    #mx-off{position:fixed;left:0;right:0;top:0;z-index:60;display:none;background:#92400e;color:#fff;font:600 13px system-ui;text-align:center;padding:6px}
+    body{padding-bottom:60px}
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="root"><p style="font:16px system-ui;text-align:center;padding:48px 16px">A carregar a Academia Core… Se demorar, verifique a ligação à internet.</p></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, Component } = React;
+
+    const ICON_PATHS = {
+      school: "M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5 12.68V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.32l-7 3.82z",
+      person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z",
+      lock: "M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z",
+      arrow_forward: "M5 12h14m-6-6l6 6-6 6",
+      error: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v6m0 4h.01",
+      refresh: "M4 12a8 8 0 0 1 14.93-4M20 4v4h-4m4 4a8 8 0 0 1-14.93 4M4 20v-4h4",
+      menu_book: "M2 6s4-2 10 0c6-2 10 0 10 0v13s-4-2-10 0c-6-2-10 0-10 0V6zm10 0v13",
+      upload_file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 15v-6m-3 3l3-3 3 3",
+      workspace_premium: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm-3 1l-1 6 4-2 4 2-1-6",
+      filter_list: "M4 6h16M7 12h10m-7 6h4",
+      restart_alt: "M12 5V2L8 6l4 4V7a5 5 0 1 1-4.9 6H5.02A7 7 0 1 0 12 5z",
+      verified: "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+      description: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-4 10h6m-6 4h6m-6-8h2",
+      check: "M5 13l4 4L19 7",
+      close: "M6 18L18 6M6 6l12 12",
+      chrome_reader_mode: "M2 6a2 2 0 0 1 2-2h7v16H4a2 2 0 0 1-2-2V6zm11-2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7V4z",
+      check_circle: "M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3",
+      download: "M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2",
+      smart_display: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 3l5 3-5 3V9z",
+      visibility_off: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22",
+      play_circle: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm-2-14l6 4-6 4V8z",
+      task_alt: "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+      biotech: "M9 3h6m-5 0v5l-4 7a3 3 0 0 0 2.6 4.5h6.8A3 3 0 0 0 18 15l-4-7V3",
+      send: "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z",
+      quiz: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
+      play_arrow: "M8 5v14l11-7z",
+      chevron_left: "M15 18l-6-6 6-6",
+      chevron_right: "M9 18l6-6-6-6",
+      upload: "M12 15V3m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2",
+      logout: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14l5-5-5-5m5 5H9",
+      admin_panel_settings: "M12 2l7 4v6c0 5-3.5 9.74-7 11-3.5-1.26-7-6-7-11V6l7-4z",
+      visibility: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+      library_books: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z",
+      add_circle: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-14v8m-4-4h8",
+      assignment_turned_in: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zm0 9l2 2 4-4",
+      preview: "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm4 7s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4z",
+      add: "M12 5v14m-7-7h14",
+      edit: "M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z",
+      delete: "M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+      cloud_upload: "M16 16l-4-4-4 4m4-4v9m8.39-3.61A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3",
+      save: "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8",
+      search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2l-4.35-4.35",
+      folder_open: "M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11z",
+      grading: "M4 6h16M4 10h16M4 14h10M4 18h6m8-2l2 2 4-4"
+    };
+
+    function Icon({ name, className = "w-5 h-5" }) {
+      const d = ICON_PATHS[name] || ICON_PATHS.check_circle;
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={`shrink-0 ${className}`}
+        >
+          <path d={d} />
+        </svg>
+      );
+    }
+
+    // Constantes de armazenamento e formatos suportados
+    const STORAGE_KEY = "academia_core_state_v2";
+    const DEFAULT_VIDEO_URL = "https://www.w3schools.com/html/mov_bbb.mp4";
+    const MAX_PREVIEW_DATA_URL_LENGTH = 180000;
+
+    const DOC_EXTENSIONS = ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx"];
+    const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif"];
+    const VIDEO_EXTENSIONS = ["mp4", "webm", "ogg", "mov"];
+    const IMPORT_DOC_EXTENSIONS = ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt"];
+
+    /**
+     * Gera um código único de disciplina no formato DISC-XXXX.
+     */
+    const generateDisciplineCode = (existingCodes = []) => {
+      const used = new Set(existingCodes);
+      let code = "";
+      do {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        code = `DISC-${num}`;
+      } while (used.has(code));
+      return code;
+    };
+
+    /**
+     * Gera um código de estudante no formato ALN-XXXX.
+     */
+    // Código fixo da conta de estudante: mantém os trabalhos e notas ligados ao mesmo perfil em cada login.
+    const STUDENT_ACCOUNT_CODE = "ALN-4821";
+
+    const generateStudentCode = () => {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `ALN-${num}`;
+    };
+
+    /**
+     * Normaliza uma questão de quiz (seja manual ou importada de JSON) para estrutura consistente.
+     */
+    const normalizeQuizQuestion = (rawQ, index = 0) => {
+      const safeOptions =
+        Array.isArray(rawQ?.options) && rawQ.options.length > 0
+          ? rawQ.options.slice(0, 4).map((opt, optIdx) => {
+              const txt = String(opt ?? "").trim();
+              return txt || `Alternativa ${String.fromCharCode(65 + optIdx)}`;
+            })
+          : ["Alternativa A", "Alternativa B", "Alternativa C", "Alternativa D"];
+
+      while (safeOptions.length < 4) {
+        safeOptions.push(`Alternativa ${String.fromCharCode(65 + safeOptions.length)}`);
+      }
+
+      const numericCorrect = Number(rawQ?.correctIndex);
+      const validCorrect =
+        Number.isInteger(numericCorrect) && numericCorrect >= 0 && numericCorrect < safeOptions.length
+          ? numericCorrect
+          : 0;
+
+      const questionText = String(rawQ?.question ?? "").trim() || `Questão ${index + 1}`;
+
+      return {
+        id: rawQ?.id ? String(rawQ.id) : `q-norm-${Date.now()}-${index}`,
+        question: questionText,
+        options: safeOptions,
+        correctIndex: validCorrect
+      };
+    };
+
+    /**
+     * Verifica se um recurso ou tarefa está atribuído ao estudante atual ou a todos.
+     */
+    const isItemAssignedToStudent = (item, studentCode, showAllInPreview = false) => {
+      if (showAllInPreview) return true;
+      const assigned = Array.isArray(item?.assignedTo) ? item.assignedTo : [];
+      if (assigned.length === 0) return true;
+      const codeUpper = String(studentCode || "").toUpperCase().trim();
+      return codeUpper ? assigned.includes(codeUpper) : false;
+    };
+
+    // Estado inicial padrão da plataforma
+    const DEFAULT_STATE = {
+      courses: [
+        {
+          id: "course-1",
+          code: "DISC-1042",
+          title: "Arquitetura de Sistemas e Dados",
+          description: "Fundamentos estruturais, modelagem relacional, fluxo de informações e boas práticas de engenharia de software.",
+          instructor: "Coordenação Académica",
+          createdAt: "2026-12-01",
+          materials: [
+            {
+              id: "mat-1",
+              title: "Manual Técnico em PDF: Arquitetura e Fluxo de Dados",
+              fileName: "arquitetura-sistemas-dados-manual.pdf",
+              pages: 16,
+              readMinutes: 12,
+              summary: "Este manual aborda a separação em camadas, padrões de persistência, integridade referencial, segurança de autenticação e estratégias de escalabilidade horizontal e vertical.",
+              content: [
+                "1. Introdução à Arquitetura Modular: Sistemas modernos organizam suas responsabilidades em camadas bem definidas de apresentação, regras de negócio e persistência.",
+                "2. Fluxo de Dados e Integridade: Cada entidade possui um identificador único imutável que garante rastreabilidade entre módulos e evita colisões de registro.",
+                "3. Boas Práticas de Submissão e Auditoria: Documentos e evidências visuais podem ser submetidos em PDF, Word, Excel, PowerPoint ou Imagem."
+              ],
+              assignedTo: []
+            }
+          ],
+          videos: [
+            {
+              id: "vid-1",
+              title: "Aula Introdutória: Arquitetura de Sistemas e Dados",
+              duration: "18 min",
+              url: DEFAULT_VIDEO_URL,
+              description: "Visão geral dos componentes principais, ciclo de vida das requisições e organização de módulos académicos.",
+              assignedTo: []
+            }
+          ],
+          quizzes: [
+            {
+              id: "quiz-1",
+              title: "Quiz de Verificação — Arquitetura de Sistemas e Dados",
+              minScore: 70,
+              assignedTo: [],
+              questions: [
+                {
+                  id: "q-1",
+                  question: 'Qual é o foco principal da disciplina "Arquitetura de Sistemas e Dados"?',
+                  options: [
+                    "Compreender os fundamentos e aplicar na prática académica",
+                    "Substituir a leitura e o estudo por tentativa aleatória",
+                    "Ignorar os critérios técnicos do manual base",
+                    "Encerrar o curso sem concluir as atividades"
+                  ],
+                  correctIndex: 0
+                },
+                {
+                  id: "q-2",
+                  question: "Quais formatos são aceitos na área de submissão de trabalhos?",
+                  options: [
+                    "Apenas arquivos executáveis (.exe)",
+                    "PDF, Word, Excel, PowerPoint e Imagem",
+                    "Apenas arquivos de áudio sem legenda",
+                    "Apenas arquivos temporários do sistema"
+                  ],
+                  correctIndex: 1
+                }
+              ]
+            }
+          ],
+          researchTasks: [
+            {
+              id: "task-1",
+              title: "Estudo de Caso: Modelagem ou Diagrama de Fluxo de Dados",
+              description: "Elabore um relatório ou diagrama técnico descrevendo a arquitetura de um sistema modular e envie em PDF, Word, Excel, PowerPoint ou Imagem.",
+              dueDate: "2026-12-30",
+              assignedTo: []
+            }
+          ]
+        },
+        {
+          id: "course-2",
+          code: "DISC-2085",
+          title: "Gestão de Projetos e Metodologias Ágeis",
+          description: "Planeamento iterativo, controle de entregas, indicadores de qualidade e governança de equipas.",
+          instructor: "Coordenação Académica",
+          createdAt: "2026-12-05",
+          materials: [
+            {
+              id: "mat-2",
+              title: "Guia Prático em PDF: Planeamento Iterativo e Entregas",
+              fileName: "guia-metodologias-ageis.pdf",
+              pages: 14,
+              readMinutes: 10,
+              summary: "Guia completo sobre ciclos curtos de entrega, priorização de backlog, gestão de riscos e métricas de desempenho.",
+              content: [
+                "1. Ciclos Iterativos: Dividir entregas complexas em incrementos validáveis reduz riscos e melhora a previsibilidade.",
+                "2. Papéis e Responsabilidades: A clareza na definição de critérios de aceitação assegura alinhamento entre execução e revisão.",
+                "3. Documentação e Evidências: Relatórios, quadros ou capturas de planeamento podem ser anexados conforme a necessidade."
+              ],
+              assignedTo: []
+            }
+          ],
+          videos: [
+            {
+              id: "vid-2",
+              title: "Aula 01: Fundamentos de Gestão Ágil",
+              duration: "22 min",
+              url: DEFAULT_VIDEO_URL,
+              description: "Como estruturar cronogramas iterativos e acompanhar entregas de forma objetiva.",
+              assignedTo: []
+            }
+          ],
+          quizzes: [
+            {
+              id: "quiz-2",
+              title: "Quiz de Verificação — Gestão de Projetos",
+              minScore: 70,
+              assignedTo: [],
+              questions: [
+                {
+                  id: "q-201",
+                  question: "Qual é a principal vantagem do planeamento iterativo?",
+                  options: [
+                    "Eliminar qualquer tipo de revisão",
+                    "Permitir entregas incrementais com validação contínua",
+                    "Aumentar a complexidade sem controle",
+                    "Adiar todos os testes para o final do ano"
+                  ],
+                  correctIndex: 1
+                },
+                {
+                  id: "q-202",
+                  question: "O que define um critério de aceitação eficaz?",
+                  options: [
+                    "Regras vagas e subjetivas",
+                    "Condições objetivas e verificáveis para validar uma entrega",
+                    "Ausência de documentação",
+                    "Apenas opiniões informais"
+                  ],
+                  correctIndex: 1
+                }
+              ]
+            }
+          ],
+          researchTasks: []
+        }
+      ],
+      submissions: [
+        {
+          id: "sub-2",
+          studentCode: "ALN-4821",
+          courseCode: "DISC-2085",
+          courseTitle: "Gestão de Projetos e Metodologias Ágeis",
+          title: "Matriz de Riscos e Cronograma",
+          fileName: "cronograma-projeto-aln4821.xlsx",
+          fileFormat: "Excel",
+          previewUrl: "",
+          notes: "Planilha com etapas e indicadores.",
+          submittedAt: "2026-12-15 14:05",
+          status: "Submetido",
+          grade: "",
+          feedback: ""
+        }
+      ],
+      quizAttempts: []
+    };
+
+    /**
+     * Limpa dados pesados ou URLs temporárias de blob antes de persistir no localStorage.
+     */
+    const sanitizeStateForStorage = (data) => {
+      try {
+        const cleanCourses = (data?.courses || []).map((c) => ({
+          ...c,
+          materials: (c.materials || []).map((m) => ({
+            ...m,
+            fileDataUrl:
+              m.fileDataUrl && m.fileDataUrl.length < MAX_PREVIEW_DATA_URL_LENGTH
+                ? m.fileDataUrl
+                : ""
+          })),
+          videos: (c.videos || []).map((v) => ({
+            ...v,
+            url: v.url && v.url.startsWith("blob:") ? DEFAULT_VIDEO_URL : v.url
+          }))
+        }));
+
+        const cleanSubmissions = (data?.submissions || []).map((s) => ({
+          ...s,
+          previewUrl:
+            s.previewUrl && s.previewUrl.length < MAX_PREVIEW_DATA_URL_LENGTH
+              ? s.previewUrl
+              : ""
+        }));
+
+        return {
+          courses: cleanCourses,
+          submissions: cleanSubmissions,
+          quizAttempts: Array.isArray(data?.quizAttempts) ? data.quizAttempts : []
+        };
+      } catch (e) {
+        return DEFAULT_STATE;
+      }
+    };
+
+    /**
+     * Carrega com segurança o estado salvo no localStorage.
+     */
+    const safeLoadState = () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_STATE;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return DEFAULT_STATE;
+        return {
+          courses:
+            Array.isArray(parsed.courses) && parsed.courses.length > 0
+              ? parsed.courses
+              : DEFAULT_STATE.courses,
+          submissions: Array.isArray(parsed.submissions)
+            ? parsed.submissions
+                .filter((x) => x && x.id !== "sub-1")
+                .map((x) => ({ ...x, studentCode: STUDENT_ACCOUNT_CODE }))
+            : DEFAULT_STATE.submissions,
+          quizAttempts: Array.isArray(parsed.quizAttempts)
+            ? parsed.quizAttempts.map((x) => ({ ...x, studentCode: STUDENT_ACCOUNT_CODE }))
+            : []
+        };
+      } catch (e) {
+        return DEFAULT_STATE;
+      }
+    };
+
+    /**
+     * Guarda com segurança o estado no localStorage com fallback mínimo.
+     */
+    const safeSaveState = (data) => {
+      try {
+        const sanitized = sanitizeStateForStorage(data);
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+      } catch (e) {
+        try {
+          const minimal = {
+            courses: data?.courses || DEFAULT_STATE.courses,
+            submissions: (data?.submissions || []).map((s) => ({ ...s, previewUrl: "" })),
+            quizAttempts: data?.quizAttempts || []
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(minimal));
+        } catch (err) {}
+      }
+    };
+
+    /**
+     * Error Boundary para evitar quebras inesperadas de renderização.
+     */
+    class ErrorBoundary extends Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false };
+      }
+      static getDerivedStateFromError() {
+        return { hasError: true };
+      }
+      componentDidCatch(err) {
+        console.error("Erro capturado na interface:", err);
+      }
+      handleReset = () => {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        this.setState({ hasError: false });
+        if (typeof this.props.onResetState === "function") {
+          this.props.onResetState();
+        }
+      };
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen flex items-center justify-center bg-surface p-gutter-md">
+              <div className="max-w-md w-full bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg shadow-sm text-center flex flex-col gap-4">
+                <div className="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center mx-auto">
+                  <Icon name="refresh" className="w-6 h-6" />
+                </div>
+                <h2 className="font-headline text-headline-md text-on-surface">Ambiente Reinicializado</h2>
+                <p className="text-body-md text-on-surface-variant text-pretty">
+                  O estado local foi verificado para garantir estabilidade. Clique abaixo para continuar.
+                </p>
+                <button
+                  onClick={this.handleReset}
+                  className="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change cursor-pointer"
+                >
+                  Continuar para Academia Core
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    /**
+     * Workspace do Estudante (utilizado tanto na sessão do aluno como na pré-visualização isolada do admin).
+     */
+    function StudentWorkspaceView({
+      studentCode,
+      courses,
+      submissions,
+      quizAttempts,
+      onSubmitWork,
+      onRecordQuizAttempt,
+      isPreview = false,
+      previewModeAll = false,
+      onTogglePreviewModeAll = null,
+      selectedCourseCode,
+      onSelectCourseCode,
+      onResetPreview = null
+    }) {
+      const [studentTab, setStudentTab] = useState("disciplinas");
+      const [activeReadingId, setActiveReadingId] = useState(null);
+      const [activeVideoId, setActiveVideoId] = useState(null);
+      const [completedReadings, setCompletedReadings] = useState({});
+      const [completedVideos, setCompletedVideos] = useState({});
+
+      const [quizOpenCourseCode, setQuizOpenCourseCode] = useState(null);
+      const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+      const [selectedAnswers, setSelectedAnswers] = useState({});
+      const [quizJustConquered, setQuizJustConquered] = useState(null);
+
+      const [workCourseCode, setWorkCourseCode] = useState(
+        selectedCourseCode || courses[0]?.code || "DISC-1042"
+      );
+      const [workTitle, setWorkTitle] = useState("");
+      const [workFile, setWorkFile] = useState(null);
+      const [workFilePreview, setWorkFilePreview] = useState("");
+      const [workNotes, setWorkNotes] = useState("");
+      const [workMessage, setWorkMessage] = useState("");
+
+      useEffect(() => {
+        if (selectedCourseCode) {
+          setWorkCourseCode(selectedCourseCode);
+        }
+      }, [selectedCourseCode]);
+
+      const currentCourse = useMemo(
+        () => courses.find((c) => c.code === selectedCourseCode) || courses[0] || null,
+        [courses, selectedCourseCode]
+      );
+
+      const showAllItems = isPreview && previewModeAll;
+
+      const visibleMaterials = useMemo(() => {
+        if (!currentCourse) return [];
+        return (currentCourse.materials || []).filter((m) =>
+          isItemAssignedToStudent(m, studentCode, showAllItems)
+        );
+      }, [currentCourse, studentCode, showAllItems]);
+
+      const visibleVideos = useMemo(() => {
+        if (!currentCourse) return [];
+        return (currentCourse.videos || []).filter((v) =>
+          isItemAssignedToStudent(v, studentCode, showAllItems)
+        );
+      }, [currentCourse, studentCode, showAllItems]);
+
+      const visibleResearchTasks = useMemo(() => {
+        if (!currentCourse) return [];
+        return (currentCourse.researchTasks || []).filter((t) =>
+          isItemAssignedToStudent(t, studentCode, showAllItems)
+        );
+      }, [currentCourse, studentCode, showAllItems]);
+
+      const currentQuiz = useMemo(() => {
+        if (!currentCourse) return null;
+        const available = (currentCourse.quizzes || []).filter((q) =>
+          isItemAssignedToStudent(q, studentCode, showAllItems)
+        );
+        return available[0] || currentCourse.quizzes?.[0] || null;
+      }, [currentCourse, studentCode, showAllItems]);
+
+      const quizQuestions = Array.isArray(currentQuiz?.questions) ? currentQuiz.questions : [];
+      const activeQuestion = quizQuestions[currentQuestionIndex] || null;
+
+      // Calcula a maior nota alcançada por disciplina nos quizzes
+      const highestGradesByCourse = useMemo(() => {
+        const map = {};
+        courses.forEach((c) => {
+          const attemptsForCourse = quizAttempts.filter((a) => a.courseCode === c.code);
+          if (attemptsForCourse.length > 0) {
+            const best = attemptsForCourse.reduce((maxVal, item) => {
+              const score = Number.isFinite(Number(item.finalScore))
+                ? Number(item.finalScore)
+                : Number(item.autoScore) || 0;
+              return score > maxVal ? score : maxVal;
+            }, 0);
+            map[c.code] = {
+              highestScore: best,
+              attemptsCount: attemptsForCourse.length,
+              latestStatus: attemptsForCourse[0]?.manualStatus || "Conquistada"
+            };
+          } else {
+            map[c.code] = null;
+          }
+        });
+        return map;
+      }, [courses, quizAttempts]);
+
+      const bestCourseRecord = currentCourse ? highestGradesByCourse[currentCourse.code] : null;
+
+      const handleFileChange = (e) => {
+        const file = e.target.files?.[0] || null;
+        setWorkFile(file);
+        setWorkFilePreview("");
+        if (!file) return;
+        const ext = (file.name || "").split(".").pop().toLowerCase();
+        const isImg =
+          IMAGE_EXTENSIONS.includes(ext) || (file.type && file.type.startsWith("image/"));
+        if (isImg) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            setWorkFilePreview(String(ev.target.result || ""));
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+
+      const handleSubmitWorkForm = (e) => {
+        e.preventDefault();
+        if (!workTitle.trim() || !workFile) {
+          setWorkMessage("Preencha o título do trabalho e selecione um arquivo válido.");
+          return;
+        }
+        const name = workFile.name || "";
+        const ext = name.split(".").pop().toLowerCase();
+        const isImage =
+          IMAGE_EXTENSIONS.includes(ext) || (workFile.type && workFile.type.startsWith("image/"));
+
+        if (!DOC_EXTENSIONS.includes(ext) && !isImage) {
+          setWorkMessage(
+            "Formato inválido. Utilize PDF, Word (.doc/.docx), Excel (.xls/.xlsx), PowerPoint (.ppt/.pptx) ou Imagem (JPG, PNG, WEBP, GIF)."
+          );
+          return;
+        }
+
+        const formatLabel = isImage
+          ? "Imagem"
+          : ext === "pdf"
+          ? "PDF"
+          : ext.startsWith("doc")
+          ? "Word"
+          : ext.startsWith("xls")
+          ? "Excel"
+          : "PowerPoint";
+
+        const courseObj = courses.find((c) => c.code === workCourseCode) || courses[0];
+        onSubmitWork({
+          id: `sub-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          studentCode,
+          courseCode: courseObj?.code || workCourseCode,
+          courseTitle: courseObj?.title || "Disciplina",
+          title: workTitle.trim(),
+          fileName: name,
+          fileFormat: formatLabel,
+          previewUrl: isImage ? workFilePreview : "",
+          notes: workNotes.trim(),
+          submittedAt: new Date().toLocaleString("pt-PT", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          }),
+          status: "Submetido",
+          grade: "",
+          feedback: ""
+        });
+
+        setWorkTitle("");
+        setWorkFile(null);
+        setWorkFilePreview("");
+        setWorkNotes("");
+        setWorkMessage(
+          isPreview
+            ? "Trabalho submetido na pré-visualização com sucesso!"
+            : "Trabalho submetido com sucesso!"
+        );
+        const inputId = isPreview ? "preview-work-file-input" : "student-work-file-input";
+        const fileEl = document.getElementById(inputId);
+        if (fileEl) fileEl.value = "";
+      };
+
+      const startQuizForCourse = (courseCode) => {
+        setQuizOpenCourseCode(courseCode);
+        setCurrentQuestionIndex(0);
+        setSelectedAnswers({});
+        setQuizJustConquered(null);
+      };
+
+      const handleSubmitSequentialQuiz = (course, quiz) => {
+        const questions = Array.isArray(quiz?.questions) ? quiz.questions : [];
+        if (questions.length === 0) return;
+
+        let correctCount = 0;
+        questions.forEach((q, idx) => {
+          if (selectedAnswers[idx] === q.correctIndex) {
+            correctCount += 1;
+          }
+        });
+        const autoScore = Math.round((correctCount / questions.length) * 100);
+
+        const attemptRecord = {
+          id: `att-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          studentCode,
+          courseCode: course.code,
+          courseTitle: course.title,
+          quizId: quiz.id,
+          quizTitle: quiz.title,
+          autoScore,
+          manualScore: null,
+          finalScore: autoScore,
+          manualStatus: "Conquistada",
+          feedback: "",
+          answers: { ...selectedAnswers },
+          submittedAt: new Date().toLocaleString("pt-PT", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        };
+
+        onRecordQuizAttempt(attemptRecord);
+
+        const prevBest = highestGradesByCourse[course.code]?.highestScore ?? 0;
+        const nextBest = Math.max(prevBest, autoScore);
+
+        setQuizJustConquered({
+          courseCode: course.code,
+          quizTitle: quiz.title,
+          score: autoScore,
+          bestScore: nextBest,
+          status: "Conquistada"
+        });
+      };
+
+      const canAccessQuiz =
+        visibleMaterials.some((m) => !!completedReadings[m.id]) ||
+        visibleVideos.some((v) => !!completedVideos[v.id]) ||
+        visibleMaterials.length === 0;
+
+      return (
+        <div className="flex flex-col gap-6">
+          {/* Sub-navegação interna do espaço do estudante */}
+          <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <button
+                type="button"
+                onClick={() => setStudentTab("disciplinas")}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  studentTab === "disciplinas"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="menu_book" className="w-4 h-4" />
+                <span>Disciplinas</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStudentTab("trabalhos")}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  studentTab === "trabalhos"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="upload_file" className="w-4 h-4" />
+                <span className="tabular-nums">Meus Trabalhos ({submissions.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStudentTab("notas")}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  studentTab === "notas"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="workspace_premium" className="w-4 h-4" />
+                <span>Notas</span>
+              </button>
+            </div>
+
+            {isPreview && (
+              <div className="flex items-center gap-2 flex-wrap">
+                {typeof onTogglePreviewModeAll === "function" && (
+                  <button
+                    type="button"
+                    onClick={onTogglePreviewModeAll}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-label-md font-label border transition-colors duration-state-change cursor-pointer ${
+                      previewModeAll
+                        ? "bg-secondary-container text-on-secondary-container border-outline-variant"
+                        : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container"
+                    }`}
+                  >
+                    <Icon name="filter_list" className="w-4 h-4" />
+                    <span>
+                      {previewModeAll
+                        ? `Modo: Todos os Itens (${studentCode})`
+                        : `Modo: Filtrado para ${studentCode}`}
+                    </span>
+                  </button>
+                )}
+                {typeof onResetPreview === "function" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCompletedReadings({});
+                      setCompletedVideos({});
+                      setQuizOpenCourseCode(null);
+                      setQuizJustConquered(null);
+                      onResetPreview();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-warning-container text-on-warning-container border border-outline-variant text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer"
+                  >
+                    <Icon name="restart_alt" className="w-4 h-4" />
+                    <span>Reiniciar Simulação</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {studentTab === "disciplinas" && currentCourse && (
+            <>
+              {/* Seletor horizontal de disciplinas */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-label text-label-md uppercase tracking-wider text-on-surface-variant">
+                    Selecionar Disciplina ({courses.length})
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                    {studentCode}
+                  </span>
+                </div>
+                <select
+                  aria-label="Selecionar disciplina"
+                  value={currentCourse.code}
+                  onChange={(e) => {
+                    const c = courses.find((x) => x.code === e.target.value);
+                    if (!c) return;
+                          onSelectCourseCode(c.code);
+                          setActiveReadingId(null);
+                          setActiveVideoId(null);
+                          setQuizOpenCourseCode(null);
+                          setQuizJustConquered(null);
+                  }}
+                  className="w-full px-4 py-3 rounded-md border border-primary bg-surface-container-lowest text-on-surface font-title text-title-md cursor-pointer"
+                >
+                  {courses.map((c) => (
+                    <option key={c.id} value={c.code}>
+                      {c.code} — {c.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Conteúdos do módulo único da disciplina selecionada */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-5">
+                <div className="flex items-start justify-between gap-4 flex-wrap pb-4 border-b border-outline-variant">
+                  <div className="flex flex-col gap-1 max-w-prose">
+                    <span className="font-label text-label-sm text-primary uppercase tabular-nums">
+                      {currentCourse.code}
+                    </span>
+                    <h2 className="font-headline text-headline-lg text-on-surface text-balance">
+                      Módulo Único — {currentCourse.title}
+                    </h2>
+                    <p className="text-body-md text-on-surface-variant text-pretty">
+                      {currentCourse.description}
+                    </p>
+                  </div>
+                  {bestCourseRecord && (
+                    <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-success-container text-on-success-container text-label-md font-label tabular-nums shrink-0">
+                      <Icon name="verified" className="w-4 h-4" />
+                      <span>Maior Nota Assumida: {bestCourseRecord.highestScore}%</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Materiais de leitura */}
+                <div className="flex flex-col gap-3">
+                  {visibleMaterials.map((mat) => {
+                    const isOpen = activeReadingId === mat.id;
+                    const isDone = !!completedReadings[mat.id];
+                    return (
+                      <div
+                        key={mat.id}
+                        className="rounded-md border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex flex-col gap-1">
+                            <span className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-wider text-primary">
+                              <Icon name="description" className="w-4 h-4" />
+                              <span>LEITURA • PDF</span>
+                            </span>
+                            <h3 className="font-title text-title-lg text-on-surface">
+                              {mat.title}
+                            </h3>
+                            <p className="text-body-sm text-on-surface-variant tabular-nums">
+                              {mat.pages || 12} págs • {mat.readMinutes || 10} min de leitura
+                            </p>
+                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-md font-label shrink-0 ${
+                              isDone
+                                ? "bg-success-container text-on-success-container"
+                                : "bg-surface-container text-on-surface-variant"
+                            }`}
+                          >
+                            {isDone && (
+                              <Icon name="check" className="w-3.5 h-3.5" />
+                            )}
+                            <span>{isDone ? "Concluído" : "Disponível"}</span>
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveReadingId(isOpen ? null : mat.id)}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-label-md font-label text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer"
+                          >
+                            <Icon name={isOpen ? "close" : "chrome_reader_mode"} className="w-4 h-4" />
+                            <span>{isOpen ? "Fechar Leitura" : "Abrir Ambiente de Leitura"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCompletedReadings((prev) => ({ ...prev, [mat.id]: true }))
+                            }
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-success text-on-success text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer"
+                          >
+                            <Icon name="check_circle" className="w-4 h-4" />
+                            <span>Marcar Leitura Concluída</span>
+                          </button>
+                        </div>
+
+                        {isOpen && (
+                          <div className="p-5 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-3 text-body-md text-on-surface leading-relaxed">
+                            <div className="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-outline-variant">
+                              <span className="text-label-sm text-on-surface-variant">
+                                Arquivo: {mat.fileName}
+                              </span>
+                              {mat.fileDataUrl && (
+                                <a
+                                  href={mat.fileDataUrl}
+                                  download={mat.fileName || "documento.pdf"}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-container text-on-primary-container text-label-md font-label hover:opacity-90"
+                                >
+                                  <Icon name="download" className="w-4 h-4" />
+                                  <span>Abrir / Baixar Arquivo</span>
+                                </a>
+                              )}
+                            </div>
+                            <p className="font-semibold text-on-surface max-w-prose">{mat.summary}</p>
+                            {(mat.content || []).map((para, idx) => (
+                              <p key={idx} className="text-body-md text-on-surface-variant max-w-prose">
+                                {para}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Videoaulas */}
+                <div className="flex flex-col gap-3">
+                  {visibleVideos.map((vid) => {
+                    const isOpen = activeVideoId === vid.id;
+                    const isWatched = !!completedVideos[vid.id];
+                    return (
+                      <div
+                        key={vid.id}
+                        className="rounded-md border border-outline-variant bg-surface-container-lowest p-5 flex flex-col gap-4"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex flex-col gap-1">
+                            <span className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-wider text-secondary">
+                              <Icon name="smart_display" className="w-4 h-4" />
+                              <span>VIDEOAULA</span>
+                            </span>
+                            <h3 className="font-title text-title-lg text-on-surface">
+                              {vid.title}
+                            </h3>
+                            <p className="text-body-sm text-on-surface-variant tabular-nums">
+                              Duração: {vid.duration}
+                            </p>
+                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-md font-label shrink-0 ${
+                              isWatched
+                                ? "bg-success-container text-on-success-container"
+                                : "bg-surface-container text-on-surface-variant"
+                            }`}
+                          >
+                            {isWatched && (
+                              <Icon name="check" className="w-3.5 h-3.5" />
+                            )}
+                            <span>{isWatched ? "Assistida" : "Disponível"}</span>
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveVideoId(isOpen ? null : vid.id)}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer"
+                          >
+                            <Icon name={isOpen ? "visibility_off" : "play_circle"} className="w-4 h-4" />
+                            <span>{isOpen ? "Ocultar Player" : "Assistir Videoaula"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCompletedVideos((prev) => ({ ...prev, [vid.id]: true }))
+                            }
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-label-md font-label text-on-surface hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer"
+                          >
+                            <Icon name="task_alt" className="w-4 h-4" />
+                            <span>Concluir Vídeo</span>
+                          </button>
+                        </div>
+
+                        {isOpen && (
+                          <div className="flex flex-col gap-2.5 pt-1">
+                            <video
+                              controls
+                              className="w-full rounded-md bg-on-surface max-h-80"
+                              src={vid.url}
+                            >
+                              Seu navegador não suporta reprodução de vídeo.
+                            </video>
+                            <p className="text-body-sm text-on-surface-variant max-w-prose">
+                              {vid.description}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                </div>
+
+              {/* Quiz sequencial com repetição e retenção da maior nota */}
+              {currentQuiz && canAccessQuiz && (
+                <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-md font-label tabular-nums">
+                          <Icon name="quiz" className="w-3.5 h-3.5" />
+                          <span>Nota mínima: {currentQuiz.minScore || 70}% • Correção Manual &amp; Automática</span>
+                        </span>
+                        <span className="text-label-sm text-on-surface-variant tabular-nums">{studentCode}</span>
+                      </div>
+                      <h2 className="font-headline text-headline-md text-on-surface mt-1">
+                        {currentQuiz.title}
+                      </h2>
+                      <p className="text-body-sm text-on-surface-variant">
+                        Resolução repetitiva permitida: o sistema atualiza e assume sempre a maior nota alcançada.
+                      </p>
+                    </div>
+
+                    {quizOpenCourseCode !== currentCourse.code && (
+                      <button
+                        type="button"
+                        onClick={() => startQuizForCourse(currentCourse.code)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary text-label-lg font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer shrink-0"
+                      >
+                        <Icon name="play_arrow" className="w-5 h-5" />
+                        <span>{bestCourseRecord ? "Repetir Avaliação" : "Iniciar Avaliação"}</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {quizJustConquered && quizJustConquered.courseCode === currentCourse.code && (
+                    <div className="p-4 rounded-md bg-success-container border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-col gap-1">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success text-label-md font-label w-fit">
+                          <Icon name="check_circle" className="w-3.5 h-3.5" />
+                          <span>Conquistada</span>
+                        </div>
+                        <p className="text-title-md font-title text-on-success-container mt-1 tabular-nums">
+                          Pontuação desta tentativa: {quizJustConquered.score}% • Maior nota assumida:{" "}
+                          {bestCourseRecord?.highestScore ??
+                            quizJustConquered.bestScore ??
+                            quizJustConquered.score}
+                          %
+                        </p>
+                        <p className="text-body-sm text-on-success-container">
+                          Você pode repetir o quiz sempre que desejar; a nota mais alta permanece registrada.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => startQuizForCourse(currentCourse.code)}
+                        className="px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-label-md font-label text-on-surface hover:bg-surface-container-low shrink-0 cursor-pointer"
+                      >
+                        Resolver Novamente
+                      </button>
+                    </div>
+                  )}
+
+                  {quizOpenCourseCode === currentCourse.code && activeQuestion && (
+                    <div className="flex flex-col gap-4 pt-2">
+                      <div>
+                        <div className="flex items-center justify-between text-label-md font-label text-on-surface-variant mb-2 tabular-nums">
+                          <span>
+                            Pergunta {currentQuestionIndex + 1} de {quizQuestions.length}
+                          </span>
+                          <span>
+                            {Math.round(((currentQuestionIndex + 1) / quizQuestions.length) * 100)}%
+                          </span>
+                        </div>
+                        <div className="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                          <div
+                            className="h-full bg-primary transition-transform duration-surface-enter"
+                            style={{
+                              width: `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="rounded-md border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-4">
+                        <div className="font-label text-label-sm uppercase tracking-wider text-primary tabular-nums">
+                          ETAPA {currentQuestionIndex + 1} • PERGUNTA {currentQuestionIndex + 1}
+                        </div>
+                        <h3 className="font-title text-title-lg text-on-surface">
+                          {currentQuestionIndex + 1}. {activeQuestion.question}
+                        </h3>
+
+                        <div className="flex flex-col gap-2.5">
+                          {(activeQuestion.options || []).map((opt, optIdx) => {
+                            const isSelected = selectedAnswers[currentQuestionIndex] === optIdx;
+                            const letter = String.fromCharCode(65 + optIdx);
+                            return (
+                              <button
+                                key={optIdx}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedAnswers((prev) => ({
+                                    ...prev,
+                                    [currentQuestionIndex]: optIdx
+                                  }))
+                                }
+                                className={`w-full text-left p-4 rounded-md border transition-colors duration-state-change flex items-start gap-3 cursor-pointer ${
+                                  isSelected
+                                    ? "border-primary bg-primary-container/25 text-on-surface"
+                                    : "border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant"
+                                }`}
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-full border flex items-center justify-center text-label-sm mt-0.5 shrink-0 ${
+                                    isSelected
+                                      ? "border-primary bg-primary text-on-primary"
+                                      : "border-outline text-on-surface-variant"
+                                  }`}
+                                >
+                                  {isSelected && (
+                                    <Icon name="check" className="w-3 h-3" />
+                                  )}
+                                </span>
+                                <span className="text-body-md text-on-surface">
+                                  <strong>{letter})</strong> {opt}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        {currentQuestionIndex > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setCurrentQuestionIndex((i) => Math.max(0, i - 1))}
+                            className="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded border border-outline-variant bg-surface-container-lowest text-label-lg font-label text-on-surface hover:bg-surface-container-low cursor-pointer"
+                          >
+                            <Icon name="chevron_left" className="w-4 h-4" />
+                            <span>Pergunta Anterior</span>
+                          </button>
+                        )}
+
+                        {currentQuestionIndex < quizQuestions.length - 1 ? (
+                          <button
+                            type="button"
+                            disabled={selectedAnswers[currentQuestionIndex] === undefined}
+                            onClick={() => setCurrentQuestionIndex((i) => i + 1)}
+                            className={`w-full inline-flex items-center justify-center gap-1.5 py-3 rounded text-label-lg font-label transition-colors duration-state-change cursor-pointer ${
+                              selectedAnswers[currentQuestionIndex] === undefined
+                                ? "bg-surface-container-high text-on-surface-variant opacity-60 cursor-not-allowed"
+                                : "bg-secondary text-on-secondary hover:opacity-90"
+                            }`}
+                          >
+                            <span>Concluir Pergunta {currentQuestionIndex + 1} &amp; Próxima</span>
+                            <Icon name="chevron_right" className="w-4 h-4" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={selectedAnswers[currentQuestionIndex] === undefined}
+                            onClick={() => handleSubmitSequentialQuiz(currentCourse, currentQuiz)}
+                            className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded text-label-lg font-label transition-colors duration-state-change cursor-pointer ${
+                              selectedAnswers[currentQuestionIndex] === undefined
+                                ? "bg-surface-container-high text-on-surface-variant opacity-60 cursor-not-allowed"
+                                : "bg-success text-on-success hover:opacity-90 shadow-sm"
+                            }`}
+                          >
+                            <Icon name="check_circle" className="w-4 h-4" />
+                            <span>Submeter</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+
+          {studentTab === "trabalhos" && (
+            <div className="flex flex-col gap-6">
+              {/* Formulário de envio de trabalho */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <span className="inline-block px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit tabular-nums">
+                    {studentCode}
+                  </span>
+                  <h2 className="font-headline text-headline-lg text-on-surface mt-1">Submeter Trabalho</h2>
+                  <p className="text-body-sm text-on-surface-variant">
+                    Formatos aceitos: PDF, Word (.doc/.docx), Excel (.xls/.xlsx), PowerPoint (.ppt/.pptx) e Imagem (JPG, PNG, WEBP, GIF).
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmitWorkForm} className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Disciplina
+                    </label>
+                    <select
+                      value={workCourseCode}
+                      onChange={(e) => setWorkCourseCode(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    >
+                      {courses.map((c) => (
+                        <option key={c.id} value={c.code}>
+                          {c.code} — {c.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Título do Trabalho
+                    </label>
+                    <input
+                      type="text"
+                      value={workTitle}
+                      onChange={(e) => setWorkTitle(e.target.value)}
+                      placeholder="Ex: Relatório Final, Esquema ou Fotografia do Trabalho"
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Arquivo do Trabalho (Documento ou Imagem)
+                    </label>
+                    <input
+                      id={isPreview ? "preview-work-file-input" : "student-work-file-input"}
+                      type="file"
+                      accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,image/*"
+                      onChange={handleFileChange}
+                      className="w-full text-body-md text-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-label-md file:font-label file:bg-primary-container file:text-on-primary-container hover:file:opacity-90 cursor-pointer"
+                    />
+                    {workFilePreview && (
+                      <div className="mt-2 p-3 rounded-md border border-outline-variant bg-surface-container-low inline-block w-fit">
+                        <div className="text-label-md font-label text-on-surface-variant mb-1.5">
+                          Pré-visualização da Imagem:
+                        </div>
+                        <img
+                          src={workFilePreview}
+                          alt="Pré-visualização do trabalho em imagem"
+                          className="max-h-48 rounded border border-outline-variant object-contain bg-surface-container-lowest"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Observações (opcional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={workNotes}
+                      onChange={(e) => setWorkNotes(e.target.value)}
+                      placeholder="Comentários adicionais sobre o trabalho..."
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    />
+                  </div>
+
+                  {workMessage && (
+                    <div className="p-3.5 rounded-md bg-primary-container/50 border border-outline-variant text-label-md font-label text-on-primary-container">
+                      {workMessage}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded bg-primary hover:opacity-90 text-on-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+                  >
+                    <Icon name="upload" className="w-4 h-4" />
+                    <span>Enviar Trabalho</span>
+                  </button>
+                </form>
+              </div>
+
+              {/* Lista de trabalhos submetidos */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-headline text-headline-md text-on-surface tabular-nums">
+                    Meus Trabalhos ({submissions.length})
+                  </h3>
+                  <span className="text-label-sm text-on-surface-variant tabular-nums">{studentCode}</span>
+                </div>
+
+                {submissions.length === 0 ? (
+                  <p className="text-body-md text-on-surface-variant">Nenhum trabalho enviado ainda.</p>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    {submissions.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="p-4 rounded-md border border-outline-variant bg-surface-container-low flex flex-col gap-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-label text-label-sm text-primary tabular-nums">
+                            {sub.courseCode} • {sub.fileFormat}
+                          </span>
+                          <span
+                            className={`px-3 py-0.5 rounded-full text-label-md font-label ${
+                              sub.status === "Avaliado"
+                                ? "bg-success-container text-on-success-container"
+                                : "bg-warning-container text-on-warning-container"
+                            }`}
+                          >
+                            {sub.status === "Avaliado" ? "Avaliado" : "Por avaliar"}
+                          </span>
+                        </div>
+                        <h4 className="font-title text-title-md text-on-surface">{sub.title}</h4>
+                        <p className="text-body-sm text-on-surface-variant tabular-nums">
+                          Arquivo: {sub.fileName} • Enviado em {sub.submittedAt}
+                        </p>
+                        {sub.fileFormat === "Imagem" && sub.previewUrl && (
+                          <div className="pt-1">
+                            <img
+                              src={sub.previewUrl}
+                              alt={sub.title}
+                              className="max-h-44 rounded border border-outline-variant object-contain bg-surface-container-lowest"
+                            />
+                          </div>
+                        )}
+                        {sub.status === "Avaliado" && sub.grade ? (
+                          <p className="text-label-md font-label text-success pt-1 tabular-nums">
+                            A sua nota é {sub.grade}
+                          </p>
+                        ) : (
+                          <p className="text-label-md font-label text-on-warning-container pt-1">
+                            Trabalho por avaliar
+                          </p>
+                        )}
+                        {sub.status === "Avaliado" && sub.feedback && (
+                          <p className="text-body-sm text-on-surface bg-surface-container-lowest border border-outline-variant p-3 rounded">
+                            Parecer do Administrador: {sub.feedback}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {studentTab === "notas" && (
+            <div className="flex flex-col gap-6">
+              {/* Resumo de desempenho */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-5">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-label-sm text-primary tabular-nums">{studentCode}</span>
+                    <h2 className="font-headline text-headline-lg text-on-surface">
+                      Boletim de Notas &amp; Desempenho
+                    </h2>
+                    <p className="text-body-sm text-on-surface-variant max-w-prose">
+                      Nos quizzes repetitivos, o sistema assume e exibe automaticamente a maior nota alcançada por disciplina.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+                  <div className="p-4 rounded-md bg-secondary-container/50 border border-outline-variant flex flex-col gap-1">
+                    <div className="text-label-md font-label text-on-secondary-container">Disciplinas Inscritas</div>
+                    <div className="font-headline text-display-lg-mobile text-on-surface tabular-nums">
+                      {courses.length}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-md bg-success-container/60 border border-outline-variant flex flex-col gap-1">
+                    <div className="text-label-md font-label text-on-success-container">Quizzes Conquistados</div>
+                    <div className="font-headline text-display-lg-mobile text-on-surface tabular-nums">
+                      {Object.values(highestGradesByCourse).filter(Boolean).length}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-md bg-tertiary-container/60 border border-outline-variant flex flex-col gap-1">
+                    <div className="text-label-md font-label text-on-tertiary-container">Trabalhos Avaliados</div>
+                    <div className="font-headline text-display-lg-mobile text-on-surface tabular-nums">
+                      {submissions.filter((s) => s.status === "Avaliado").length} / {submissions.length}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Maiores notas assumidas nos quizzes */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                <h3 className="font-headline text-headline-md text-on-surface">
+                  Maiores Notas Assumidas nos Quizzes por Disciplina
+                </h3>
+
+                <div className="flex flex-col gap-3">
+                  {courses.map((course) => {
+                    const record = highestGradesByCourse[course.code];
+                    return (
+                      <div
+                        key={course.id}
+                        className="p-4 rounded-md border border-outline-variant bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-label text-label-sm text-primary tabular-nums">{course.code}</span>
+                          <h4 className="font-title text-title-md text-on-surface">{course.title}</h4>
+                          <p className="text-body-sm text-on-surface-variant tabular-nums">
+                            {record
+                              ? `${record.attemptsCount} tentativa(s) realizada(s) • Estado: ${record.latestStatus}`
+                              : "Nenhuma tentativa registrada ainda"}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          {record ? (
+                            <span className="px-3.5 py-1.5 rounded-md bg-success-container text-on-success-container text-label-md font-label tabular-nums">
+                              Nota Mais Alta: {record.highestScore}%
+                            </span>
+                          ) : (
+                            <span className="px-3.5 py-1.5 rounded-md bg-surface-container text-on-surface-variant text-label-md font-label">
+                              Sem nota
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Notas de trabalhos submetidos */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                <h3 className="font-headline text-headline-md text-on-surface">Notas de Trabalhos Submetidos</h3>
+                {submissions.length === 0 ? (
+                  <p className="text-body-md text-on-surface-variant">Nenhum trabalho submetido.</p>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    {submissions.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="p-4 rounded-md border border-outline-variant bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="flex flex-col gap-0.5">
+                          <div className="font-label text-label-sm text-primary tabular-nums">
+                            {sub.courseCode} • {sub.fileFormat}
+                          </div>
+                          <div className="font-title text-title-md text-on-surface">{sub.title}</div>
+                          {sub.status === "Avaliado" && sub.feedback && (
+                            <p className="text-body-sm text-on-surface-variant mt-1">Parecer: {sub.feedback}</p>
+                          )}
+                        </div>
+                        {(() => {
+                          const isGraded = sub.status === "Avaliado" && !!String(sub.grade || "").trim();
+                          return (
+                            <span
+                              className={`px-3 py-1 rounded-md text-label-md font-label self-start sm:self-center shrink-0 tabular-nums ${
+                                isGraded
+                                  ? "bg-success-container text-on-success-container"
+                                  : "bg-warning-container text-on-warning-container"
+                              }`}
+                            >
+                              {isGraded ? `A sua nota é ${sub.grade}` : "Trabalho por avaliar"}
+                            </span>
+                          );
+                        })()}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Histórico de tentativas de quizzes */}
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                <h3 className="font-headline text-headline-md text-on-surface tabular-nums">
+                  Histórico de Tentativas de Quizzes ({quizAttempts.length})
+                </h3>
+                {quizAttempts.length === 0 ? (
+                  <p className="text-body-md text-on-surface-variant">Nenhuma tentativa registrada até o momento.</p>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    {quizAttempts.map((att) => (
+                      <div
+                        key={att.id}
+                        className="p-4 rounded-md border border-outline-variant bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="flex flex-col gap-0.5">
+                          <div className="font-label text-label-sm text-primary tabular-nums">
+                            {att.courseCode} • {att.submittedAt}
+                          </div>
+                          <div className="font-title text-title-md text-on-surface">{att.quizTitle}</div>
+                          {att.feedback && (
+                            <div className="text-body-sm text-on-surface-variant mt-0.5">
+                              Comentário do Professor: {att.feedback}
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="px-3 py-1 rounded bg-success-container text-on-success-container text-label-md font-label">
+                            {att.manualStatus || "Conquistada"}
+                          </span>
+                          <span className="px-3 py-1 rounded bg-secondary text-on-secondary text-label-md font-label tabular-nums">
+                            {att.finalScore ?? att.autoScore ?? 0}%
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /**
+     * Aplicação principal com autenticação unificada, painel administrativo e espaço do estudante.
+     */
+    function AcademiaCoreApp({ state, setState }) {
+      const [authUser, setAuthUser] = useState(null);
+      const [showPassword, setShowPassword] = useState(false);
+      const [usernameInput, setUsernameInput] = useState("");
+      const [passwordInput, setPasswordInput] = useState("");
+      const [loginError, setLoginError] = useState("");
+
+      const [selectedCourseCode, setSelectedCourseCode] = useState("DISC-1042");
+
+      // Navegação e estados do Administrador
+      const [adminTab, setAdminTab] = useState("cursos");
+      useEffect(() => {
+        if (adminTab === "quizzes") setAdminTab("cursos");
+      }, [adminTab]);
+
+      const [newCourseTitle, setNewCourseTitle] = useState("");
+      const [newCourseDesc, setNewCourseDesc] = useState("");
+      const [newCourseInstructor, setNewCourseInstructor] = useState("Coordenação Académica");
+      const [adminNotice, setAdminNotice] = useState("");
+
+      // Inserção manual, importação e atribuição de recursos
+      const [targetCourseCode, setTargetCourseCode] = useState("DISC-1042");
+      const [resourceType, setResourceType] = useState("video");
+      const [resTitle, setResTitle] = useState("");
+      const [resDetail, setResDetail] = useState("");
+      const [resExtra, setResExtra] = useState("");
+      const [importedFileName, setImportedFileName] = useState("");
+      const [importedFileDataUrl, setImportedFileDataUrl] = useState("");
+      const [importedQuizQuestions, setImportedQuizQuestions] = useState([]);
+      const [assignToAll, setAssignToAll] = useState(true);
+      const [assignStudentCode, setAssignStudentCode] = useState("");
+
+      // Campos para novo quiz manual
+      const [q1Text, setQ1Text] = useState("");
+      const [q1OptA, setQ1OptA] = useState("");
+      const [q1OptB, setQ1OptB] = useState("");
+      const [q1OptC, setQ1OptC] = useState("");
+      const [q1OptD, setQ1OptD] = useState("");
+      const [q1Correct, setQ1Correct] = useState(0);
+
+      // Correção, filtros, pesquisa e inspeção de trabalhos dos estudantes
+      const [gradingMap, setGradingMap] = useState({});
+      const [submissionCourseFilter, setSubmissionCourseFilter] = useState("ALL");
+      const [submissionStatusFilter, setSubmissionStatusFilter] = useState("ALL");
+      const [submissionSearchQuery, setSubmissionSearchQuery] = useState("");
+      const [inspectingSubmissionId, setInspectingSubmissionId] = useState(null);
+
+      // Edição de disciplinas
+      const [editingCourseId, setEditingCourseId] = useState(null);
+      const [editCourseDraft, setEditCourseDraft] = useState({
+        title: "",
+        description: "",
+        instructor: ""
+      });
+
+      // Pré-visualização isolada de estudante
+      const [previewStudentCode, setPreviewStudentCode] = useState("ALN-4821");
+      const [previewCourseCode, setPreviewCourseCode] = useState("DISC-1042");
+      const [previewModeAll, setPreviewModeAll] = useState(false);
+      const [previewSubmissions, setPreviewSubmissions] = useState([]);
+      const [previewQuizAttempts, setPreviewQuizAttempts] = useState([]);
+
+      const courses = Array.isArray(state?.courses) ? state.courses : [];
+      const submissions = Array.isArray(state?.submissions) ? state.submissions : [];
+      const quizAttempts = Array.isArray(state?.quizAttempts) ? state.quizAttempts : [];
+
+      const filteredSubmissions = useMemo(() => {
+        const q = (submissionSearchQuery || "").trim().toLowerCase();
+        return submissions.filter((sub) => {
+          if (submissionCourseFilter !== "ALL" && sub.courseCode !== submissionCourseFilter) {
+            return false;
+          }
+          if (submissionStatusFilter === "PENDING" && sub.status === "Avaliado") {
+            return false;
+          }
+          if (submissionStatusFilter === "GRADED" && sub.status !== "Avaliado") {
+            return false;
+          }
+          if (q) {
+            const haystack = [
+              sub.studentCode,
+              sub.courseCode,
+              sub.courseTitle,
+              sub.title,
+              sub.fileName,
+              sub.fileFormat
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }, [submissions, submissionCourseFilter, submissionStatusFilter, submissionSearchQuery]);
+
+      useEffect(() => {
+        if (courses.length === 0) return;
+        const firstCode = courses[0].code;
+        if (!courses.some((c) => c.code === selectedCourseCode)) {
+          setSelectedCourseCode(firstCode);
+        }
+        if (!courses.some((c) => c.code === targetCourseCode)) {
+          setTargetCourseCode(firstCode);
+        }
+        if (!courses.some((c) => c.code === previewCourseCode)) {
+          setPreviewCourseCode(firstCode);
+        }
+      }, [courses, selectedCourseCode, targetCourseCode, previewCourseCode]);
+
+      const combinedPreviewSubmissions = useMemo(
+        () => [...previewSubmissions, ...submissions],
+        [previewSubmissions, submissions]
+      );
+
+      const combinedPreviewAttempts = useMemo(
+        () => [...previewQuizAttempts, ...quizAttempts],
+        [previewQuizAttempts, quizAttempts]
+      );
+
+      const handleLogin = (e) => {
+        e.preventDefault();
+        const u = (usernameInput || "").trim();
+        const p = (passwordInput || "").trim();
+
+        if (u === "Admin" && p === "1234") {
+          setAuthUser({ role: "admin", username: "Admin" });
+          setLoginError("");
+          setUsernameInput("");
+          setPasswordInput("");
+          return;
+        }
+        if (u === "stud" && p === "1234") {
+          setAuthUser({ role: "student", username: "stud", studentCode: STUDENT_ACCOUNT_CODE });
+          setLoginError("");
+          setUsernameInput("");
+          setPasswordInput("");
+          return;
+        }
+        setLoginError("Credenciais inválidas. Verifique o Username e a Password.");
+      };
+
+      const handleLogout = () => {
+        setShowPassword(false);
+        setAuthUser(null);
+      };
+
+      const handleRestoreBackup = (e) => {
+        const input = e.target;
+        const f = input.files && input.files[0];
+        if (!f) return;
+        f.text()
+          .then((t) => {
+            try {
+              if (!Array.isArray(JSON.parse(t).courses)) throw new Error("invalid");
+              if (!window.confirm("Substituir os dados actuais por esta cópia?")) return;
+              window.localStorage.setItem(STORAGE_KEY, t);
+              window.location.reload();
+            } catch (err) {
+              window.alert("Não foi possível restaurar: ficheiro inválido ou sem espaço.");
+            }
+          })
+          .finally(() => {
+            input.value = "";
+          });
+      };
+
+      const handleStartEditCourse = (course) => {
+        setEditingCourseId(course.id);
+        setEditCourseDraft({
+          title: course.title || "",
+          description: course.description || "",
+          instructor: course.instructor || "Coordenação Académica"
+        });
+      };
+
+      const handleCancelEditCourse = () => {
+        setEditingCourseId(null);
+        setEditCourseDraft({ title: "", description: "", instructor: "" });
+      };
+
+      const handleSaveEditedCourse = (courseId) => {
+        const trimmedTitle = (editCourseDraft.title || "").trim();
+        if (!trimmedTitle) return;
+
+        let targetCode = "";
+        setState((prev) => {
+          const updatedCourses = (prev.courses || []).map((c) => {
+            if (c.id !== courseId) return c;
+            targetCode = c.code;
+            return {
+              ...c,
+              title: trimmedTitle,
+              description: (editCourseDraft.description || "").trim(),
+              instructor: (editCourseDraft.instructor || "").trim() || "Coordenação Académica"
+            };
+          });
+
+          const updatedSubmissions = (prev.submissions || []).map((sub) =>
+            targetCode && sub.courseCode === targetCode
+              ? { ...sub, courseTitle: trimmedTitle }
+              : sub
+          );
+
+          const updatedAttempts = (prev.quizAttempts || []).map((att) =>
+            targetCode && att.courseCode === targetCode
+              ? { ...att, courseTitle: trimmedTitle }
+              : att
+          );
+
+          return {
+            ...prev,
+            courses: updatedCourses,
+            submissions: updatedSubmissions,
+            quizAttempts: updatedAttempts
+          };
+        });
+
+        setEditingCourseId(null);
+        setEditCourseDraft({ title: "", description: "", instructor: "" });
+        setAdminNotice(`Disciplina "${trimmedTitle}" salva com sucesso.`);
+      };
+
+      const handleDeleteCourse = (course) => {
+        if (!course) return;
+        if (editingCourseId === course.id) {
+          setEditingCourseId(null);
+        }
+        setState((prev) => ({
+          ...prev,
+          courses: (prev.courses || []).filter((c) => c.id !== course.id)
+        }));
+        setAdminNotice(`Disciplina ${course.code} — "${course.title}" eliminada.`);
+      };
+
+      const handleCreateStandardCourse = (e) => {
+        e.preventDefault();
+        const title = newCourseTitle.trim();
+        if (!title) return;
+        const existingCodes = courses.map((c) => c.code);
+        const autoCode = generateDisciplineCode(existingCodes);
+
+        const newCourse = {
+          id: `course-${Date.now()}`,
+          code: autoCode,
+          title,
+          description:
+            newCourseDesc.trim() ||
+            `Disciplina estruturada no Modelo Padrão Único (${autoCode}).`,
+          instructor: newCourseInstructor.trim() || "Coordenação Académica",
+          createdAt: new Date().toISOString().slice(0, 10),
+          materials: [
+            {
+              id: `mat-${Date.now()}`,
+              title: `Manual Base em PDF: ${title}`,
+              fileName: `${autoCode.toLowerCase()}-manual-base.pdf`,
+              pages: 12,
+              readMinutes: 10,
+              summary: `Conteúdo fundamental e diretrizes académicas da disciplina ${title}.`,
+              content: [
+                `1. Fundamentos de ${title}: Conceitos essenciais e terminologia padrão.`,
+                `2. Aplicação Prática: Desenvolvimento de competências técnicas e análise crítica.`,
+                `3. Avaliação: Leitura obrigatória, resolução do quiz e submissão de trabalho prático.`
+              ],
+              assignedTo: []
+            }
+          ],
+          videos: [
+            {
+              id: `vid-${Date.now()}`,
+              title: `Videoaula Inaugural: ${title}`,
+              duration: "15 min",
+              url: DEFAULT_VIDEO_URL,
+              description: `Apresentação dos objetivos e estrutura da disciplina ${title}.`,
+              assignedTo: []
+            }
+          ],
+          quizzes: [
+            {
+              id: `quiz-${Date.now()}`,
+              title: `Quiz Padrão — ${title}`,
+              minScore: 70,
+              assignedTo: [],
+              questions: [
+                {
+                  id: `q-${Date.now()}-1`,
+                  question: `Qual é o objetivo central da disciplina "${title}"?`,
+                  options: [
+                    "Dominar os fundamentos teóricos e aplicá-los nos trabalhos",
+                    "Ignorar o manual técnico da disciplina",
+                    "Submeter arquivos fora dos formatos permitidos",
+                    "Concluir sem realizar as verificações"
+                  ],
+                  correctIndex: 0
+                },
+                {
+                  id: `q-${Date.now()}-2`,
+                  question: "Quais formatos de arquivo são aceitos para entrega de trabalhos?",
+                  options: [
+                    "Apenas imagens BMP",
+                    "PDF, Word, Excel, PowerPoint e Imagem",
+                    "Apenas arquivos temporários",
+                    "Apenas vídeos sem áudio"
+                  ],
+                  correctIndex: 1
+                }
+              ]
+            }
+          ],
+          researchTasks: []
+        };
+
+        setState((prev) => ({
+          ...prev,
+          courses: [...(prev.courses || []), newCourse]
+        }));
+        setNewCourseTitle("");
+        setNewCourseDesc("");
+        setAdminNotice(`Disciplina "${title}" criada com código automático ${autoCode}.`);
+      };
+
+      const handleImportResourceFile = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        const fileName = file.name || "recurso-importado";
+        const ext = fileName.split(".").pop().toLowerCase();
+        setImportedFileName(fileName);
+        setImportedQuizQuestions([]);
+
+        if (!resTitle.trim()) {
+          const baseName = fileName.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+          setResTitle(baseName.charAt(0).toUpperCase() + baseName.slice(1));
+        }
+
+        if (ext === "json") {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+                setResourceType("quiz");
+                const normalizedQs = parsed.questions.map((q, idx) =>
+                  normalizeQuizQuestion(q, idx)
+                );
+                setImportedQuizQuestions(normalizedQs);
+                const firstQ = normalizedQs[0];
+                setQ1Text(firstQ.question);
+                setQ1OptA(firstQ.options[0]);
+                setQ1OptB(firstQ.options[1]);
+                setQ1OptC(firstQ.options[2]);
+                setQ1OptD(firstQ.options[3]);
+                setQ1Correct(firstQ.correctIndex);
+                if (parsed.title) setResTitle(String(parsed.title).trim());
+                setAdminNotice(
+                  `Arquivo JSON "${fileName}" importado e normalizado com ${normalizedQs.length} questão(ões) para o Quiz.`
+                );
+              } else {
+                setResDetail(JSON.stringify(parsed, null, 2).slice(0, 600));
+                setAdminNotice(`Arquivo "${fileName}" importado com sucesso.`);
+              }
+            } catch (err) {
+              setAdminNotice("Não foi possível ler o conteúdo JSON. Verifique o formato do arquivo.");
+            }
+          };
+          reader.readAsText(file);
+          return;
+        }
+
+        if (VIDEO_EXTENSIONS.includes(ext) || file.type.startsWith("video/")) {
+          setResourceType("video");
+          const blobUrl =
+            typeof URL !== "undefined" && URL.createObjectURL
+              ? URL.createObjectURL(file)
+              : DEFAULT_VIDEO_URL;
+          setImportedFileDataUrl(blobUrl);
+          setResDetail(blobUrl);
+          if (!resExtra.trim()) setResExtra("15 min");
+          setAdminNotice(`Vídeo "${fileName}" importado do dispositivo e pronto para guardar.`);
+          return;
+        }
+
+        if (IMPORT_DOC_EXTENSIONS.includes(ext)) {
+          if (resourceType !== "pesquisa") {
+            setResourceType("material");
+          }
+          setResExtra(fileName);
+          if (ext === "txt") {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              setResDetail(String(ev.target.result || "").slice(0, 1500));
+            };
+            reader.readAsText(file);
+          } else {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              setImportedFileDataUrl(String(ev.target.result || ""));
+              if (!resDetail.trim()) {
+                setResDetail(
+                  `Documento importado (${fileName}) disponível para leitura e consulta na disciplina.`
+                );
+              }
+            };
+            reader.readAsDataURL(file);
+          }
+          setAdminNotice(`Documento "${fileName}" importado do dispositivo e pronto para guardar.`);
+          return;
+        }
+
+        setAdminNotice(`Arquivo "${fileName}" anexado ao recurso.`);
+      };
+
+      const resetManualResourceForm = () => {
+        setResTitle("");
+        setResDetail("");
+        setResExtra("");
+        setImportedFileName("");
+        setImportedFileDataUrl("");
+        setImportedQuizQuestions([]);
+        setQ1Text("");
+        setQ1OptA("");
+        setQ1OptB("");
+        setQ1OptC("");
+        setQ1OptD("");
+        setAssignStudentCode("");
+        const impInput = document.getElementById("admin-import-resource-file");
+        if (impInput) impInput.value = "";
+      };
+
+      const handleInsertManualResource = (e) => {
+        e.preventDefault();
+        const title = resTitle.trim();
+        if (!title) return;
+
+        let assignedList = [];
+        let targetLabel = "Todos os estudantes";
+
+        if (!assignToAll) {
+          const rawCodes = (assignStudentCode || "")
+            .toUpperCase()
+            .split(/[\s,;]+/)
+            .map((c) => c.trim())
+            .filter(Boolean);
+
+          const uniqueCodes = Array.from(new Set(rawCodes));
+          if (uniqueCodes.length === 0) {
+            setAdminNotice(
+              "Quando a tarefa não for para todos, digite pelo menos um código de aluno (ex: ALN-4821) no campo de código."
+            );
+            return;
+          }
+          assignedList = uniqueCodes;
+          targetLabel = `Alunos: ${uniqueCodes.join(", ")}`;
+        }
+
+        setState((prev) => {
+          const updatedCourses = (prev.courses || []).map((course) => {
+            if (course.code !== targetCourseCode) return course;
+
+            if (resourceType === "video") {
+              return {
+                ...course,
+                videos: [
+                  ...(course.videos || []),
+                  {
+                    id: `vid-${Date.now()}`,
+                    title,
+                    duration: resExtra.trim() || "20 min",
+                    url: resDetail.trim() || DEFAULT_VIDEO_URL,
+                    description: `Videoaula adicionada manualmente (${targetLabel}).`,
+                    assignedTo: assignedList
+                  }
+                ]
+              };
+            }
+
+            if (resourceType === "material") {
+              return {
+                ...course,
+                materials: [
+                  ...(course.materials || []),
+                  {
+                    id: `mat-${Date.now()}`,
+                    title,
+                    fileName: resExtra.trim() || `${course.code.toLowerCase()}-apoio.pdf`,
+                    pages: 10,
+                    readMinutes: 8,
+                    summary:
+                      resDetail.trim() ||
+                      "Material de leitura e apoio inserido manualmente pelo administrador.",
+                    fileDataUrl: importedFileDataUrl || "",
+                    content: [
+                      resDetail.trim() ||
+                        "Conteúdo de apoio académico disponibilizado para consulta e estudo.",
+                      "Consulte as referências complementares antes de realizar o quiz ou submeter o trabalho."
+                    ],
+                    assignedTo: assignedList
+                  }
+                ]
+              };
+            }
+
+            if (resourceType === "pesquisa") {
+              return {
+                ...course,
+                researchTasks: [
+                  ...(course.researchTasks || []),
+                  {
+                    id: `task-${Date.now()}`,
+                    title,
+                    description:
+                      resDetail.trim() ||
+                      "Trabalho de pesquisa atribuído pelo administrador.",
+                    dueDate: resExtra.trim() || "2026-12-31",
+                    assignedTo: assignedList
+                  }
+                ]
+              };
+            }
+
+            if (resourceType === "quiz") {
+              const primaryQuestion = normalizeQuizQuestion(
+                {
+                  id: `q-${Date.now()}`,
+                  question: q1Text.trim() || `Questão sobre ${title}`,
+                  options: [
+                    q1OptA.trim() || "Alternativa A",
+                    q1OptB.trim() || "Alternativa B",
+                    q1OptC.trim() || "Alternativa C",
+                    q1OptD.trim() || "Alternativa D"
+                  ],
+                  correctIndex: Number(q1Correct) || 0
+                },
+                0
+              );
+
+              const extraNormalized =
+                importedQuizQuestions.length > 1
+                  ? importedQuizQuestions
+                      .slice(1)
+                      .map((rawQ, idx) => normalizeQuizQuestion(rawQ, idx + 1))
+                  : [];
+
+              const finalQuestions = [primaryQuestion, ...extraNormalized];
+
+              return {
+                ...course,
+                quizzes: [
+                  ...(course.quizzes || []),
+                  {
+                    id: `quiz-${Date.now()}`,
+                    title,
+                    minScore: 70,
+                    assignedTo: assignedList,
+                    questions: finalQuestions
+                  }
+                ]
+              };
+            }
+
+            return course;
+          });
+
+          return { ...prev, courses: updatedCourses };
+        });
+
+        resetManualResourceForm();
+        setAdminNotice(
+          `Item "${title}" inserido em ${targetCourseCode} e atribuído a ${targetLabel}.`
+        );
+      };
+
+      const handleGradeSubmission = (subId) => {
+        const entry = gradingMap[subId] || {};
+        const finalGrade = String(entry.grade ?? "").trim();
+        if (!finalGrade) {
+          setAdminNotice("Indique a nota do trabalho antes de submeter a avaliação.");
+          return;
+        }
+        setState((prev) => ({
+          ...prev,
+          submissions: (prev.submissions || []).map((s) => {
+            if (s.id !== subId) return s;
+            return {
+              ...s,
+              status: "Avaliado",
+              grade: finalGrade,
+              feedback: (entry.feedback ?? s.feedback) || ""
+            };
+          })
+        }));
+        setAdminNotice("Avaliação do trabalho registrada com sucesso.");
+      };
+
+      // Tela de autenticação unificada
+      if (!authUser) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-surface px-gutter-md py-gutter-xl">
+            <div className="w-full max-w-4xl bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 bg-primary text-on-primary p-gutter-xl flex flex-col justify-between gap-8">
+                <div className="flex flex-col gap-4">
+                  <div className="w-12 h-12 rounded-md bg-surface-container-lowest/15 flex items-center justify-center text-on-primary">
+                    <Icon name="school" className="w-7 h-7" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h1 className="font-headline text-display-lg-mobile text-on-primary leading-tight">
+                      Academia Core
+                    </h1>
+                    <p className="text-body-md text-on-primary/85 max-w-prose">
+                      Plataforma de aulas online, avaliações contínuas e submissão de trabalhos num único portal.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-3 border-t border-on-primary/20 pt-5">
+                  <div className="flex items-center gap-3">
+                    <Icon name="menu_book" className="w-5 h-5 text-on-primary/90" />
+                    <span className="text-body-sm text-on-primary/95">Leituras técnicas e videoaulas integradas</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Icon name="quiz" className="w-5 h-5 text-on-primary/90" />
+                    <span className="text-body-sm text-on-primary/95">Quizzes sequenciais com retenção da maior nota</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Icon name="assignment_turned_in" className="w-5 h-5 text-on-primary/90" />
+                    <span className="text-body-sm text-on-primary/95">Submissão e correção de trabalhos em tempo real</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 p-gutter-xl flex flex-col justify-center gap-6">
+                <div className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+                    Acesso ao Portal
+                  </span>
+                  <h2 className="font-headline text-headline-lg text-on-surface">
+                    Iniciar Sessão
+                  </h2>
+                  <p className="text-body-sm text-on-surface-variant">
+                    Entre com as suas credenciais de estudante ou administração.
+                  </p>
+                </div>
+
+                <form onSubmit={handleLogin} className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md uppercase tracking-wider text-on-surface-variant">
+                      Username
+                    </label>
+                    <div className="relative flex items-center">
+                      <span className="text-on-surface-variant absolute left-3.5 pointer-events-none flex items-center">
+                        <Icon name="person" className="w-5 h-5" />
+                      </span>
+                      <input
+                        type="text"
+                        value={usernameInput}
+                        onChange={(e) => setUsernameInput(e.target.value)}
+                        placeholder="Introduza o seu username"
+                        autoComplete="username"
+                        className="w-full pl-11 pr-4 py-3 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md uppercase tracking-wider text-on-surface-variant">
+                      Password
+                    </label>
+                    <div className="relative flex items-center">
+                      <span className="text-on-surface-variant absolute left-3.5 pointer-events-none flex items-center">
+                        <Icon name="lock" className="w-5 h-5" />
+                      </span>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        value={passwordInput}
+                        onChange={(e) => setPasswordInput(e.target.value)}
+                        placeholder="••••••••"
+                        autoComplete="current-password"
+                        className="w-full pl-11 pr-12 py-3 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change"
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? "Ocultar password" : "Mostrar password"}
+                        aria-pressed={showPassword}
+                        className="absolute right-1 p-2.5 flex items-center text-on-surface-variant cursor-pointer"
+                      >
+                        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                          <circle cx="12" cy="12" r="3" />
+                          {showPassword && <path d="M3 3l18 18" />}
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  {loginError && (
+                    <div className="p-3 rounded-md bg-error-container border border-outline-variant text-label-md font-label text-on-error-container flex items-center gap-2">
+                      <Icon name="error" className="w-5 h-5" />
+                      <span>{loginError}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded bg-primary hover:opacity-90 text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change cursor-pointer mt-1"
+                  >
+                    <span>Entrar na Plataforma</span>
+                    <Icon name="arrow_forward" className="w-5 h-5" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // Ambiente do Estudante
+      if (authUser.role === "student") {
+        const studentSubs = submissions.filter(
+          (s) =>
+            !s.studentCode ||
+            s.studentCode === authUser.studentCode ||
+            s.studentCode === "ALN-4821"
+        );
+        const studentAttempts = quizAttempts.filter(
+          (a) => !a.studentCode || a.studentCode === authUser.studentCode
+        );
+
+        return (
+          <div className="min-h-screen bg-surface pb-12">
+            <header className="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+              <div className="max-w-5xl mx-auto px-gutter-md py-3.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+                    <Icon name="school" className="w-6 h-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-headline text-headline-md text-on-surface truncate">
+                        Academia Core
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                        {authUser.studentCode}
+                      </span>
+                    </div>
+                    <p className="text-body-sm text-on-surface-variant truncate">
+                      Ambiente do Estudante • Identificador Automático
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-label-md font-label text-on-surface hover:bg-surface-container-low transition-colors duration-state-change shrink-0 cursor-pointer"
+                >
+                  <Icon name="logout" className="w-4 h-4" />
+                  <span>Sair</span>
+                </button>
+              </div>
+            </header>
+
+            <main className="max-w-5xl mx-auto px-gutter-md pt-6">
+              <StudentWorkspaceView
+                studentCode={authUser.studentCode}
+                courses={courses}
+                submissions={studentSubs}
+                quizAttempts={studentAttempts}
+                selectedCourseCode={selectedCourseCode}
+                onSelectCourseCode={setSelectedCourseCode}
+                onSubmitWork={(newSub) =>
+                  setState((prev) => ({
+                    ...prev,
+                    submissions: [newSub, ...(prev.submissions || [])]
+                  }))
+                }
+                onRecordQuizAttempt={(attemptRecord) =>
+                  setState((prev) => ({
+                    ...prev,
+                    quizAttempts: [attemptRecord, ...(prev.quizAttempts || [])]
+                  }))
+                }
+              />
+            </main>
+          </div>
+        );
+      }
+
+      // Ambiente do Administrador
+      return (
+        <div className="min-h-screen bg-surface pb-12">
+          <header className="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+            <div className="max-w-6xl mx-auto px-gutter-md py-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-md bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+                  <Icon name="admin_panel_settings" className="w-6 h-6" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-headline text-headline-md text-on-surface">Academia Core</span>
+                    <span className="px-2.5 py-0.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm">
+                      ADMIN
+                    </span>
+                  </div>
+                  <p className="text-body-sm text-on-surface-variant truncate">
+                    Gestão Académica, Conteúdos, Trabalhos, Correção e Pré-Visualização
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setAdminTab("previsualizacao")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary-container text-on-primary-container border border-outline-variant text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer whitespace-nowrap"
+                >
+                  <Icon name="visibility" className="w-4 h-4" />
+                  <span>Pré-Visualização Estudante</span>
+                </button>
+                <input
+                  type="file"
+                  accept=".json"
+                  hidden
+                  id="admin-restore-file"
+                  onChange={handleRestoreBackup}
+                />
+                <details className="relative">
+                  <summary className="list-none inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant text-label-md font-label cursor-pointer whitespace-nowrap">
+                    <Icon name="person" className="w-4 h-4" />
+                    <span>Conta</span>
+                  </summary>
+                  <div className="absolute right-0 top-full mt-2 w-56 p-2 rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm z-30 flex flex-col gap-1">
+                    <p className="px-3 py-1 text-body-sm text-on-surface-variant">Administrador: {authUser.username}</p>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.currentTarget.closest("details").open = false;
+                        document.getElementById("admin-restore-file")?.click();
+                      }}
+                      className="w-full inline-flex items-center gap-2 px-3 py-2 rounded text-label-md font-label text-on-surface hover:bg-surface-container-low cursor-pointer"
+                    >
+                      <Icon name="upload" className="w-4 h-4" />
+                      <span>Restaurar cópia</span>
+                    </button>
+                  </div>
+                </details>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-secondary text-on-secondary text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer whitespace-nowrap"
+                >
+                  <Icon name="logout" className="w-4 h-4" />
+                  <span>Sair</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="max-w-6xl mx-auto px-gutter-md pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <button
+                type="button"
+                onClick={() => setAdminTab("cursos")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-label-md font-label transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  adminTab === "cursos"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="library_books" className="w-4 h-4" />
+                <span className="tabular-nums">Cursos &amp; Modelo Padrão ({courses.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAdminTab("conteudos")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-label-md font-label transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  adminTab === "conteudos"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="add_circle" className="w-4 h-4" />
+                <span>Inserir &amp; Atribuir Recursos</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAdminTab("trabalhos")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-label-md font-label transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  adminTab === "trabalhos"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="assignment_turned_in" className="w-4 h-4" />
+                <span className="tabular-nums">Gestão de Trabalhos ({submissions.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAdminTab("previsualizacao")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-label-md font-label transition-colors duration-state-change shrink-0 cursor-pointer ${
+                  adminTab === "previsualizacao"
+                    ? "bg-secondary text-on-secondary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                }`}
+              >
+                <Icon name="preview" className="w-4 h-4" />
+                <span>Pré-Visualização Estudante</span>
+              </button>
+            </div>
+          </header>
+
+          <main className="max-w-6xl mx-auto px-gutter-md pt-6 flex flex-col gap-6">
+            {adminNotice && (
+              <div className="p-4 rounded-md bg-success-container border border-outline-variant text-label-md font-label text-on-success-container flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Icon name="check_circle" className="w-4 h-4 shrink-0" />
+                  <span>{adminNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAdminNotice("")}
+                  aria-label="Fechar aviso"
+                  className="text-on-success-container p-1 rounded hover:bg-surface-container-lowest/40 cursor-pointer"
+                >
+                  <Icon name="close" className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Aba 1: Cursos & Modelo Padrão */}
+            {adminTab === "cursos" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-5 bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm h-fit flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+                      MODELO PADRÃO ÚNICO
+                    </span>
+                    <h2 className="font-headline text-headline-md text-on-surface">
+                      Criar Nova Disciplina
+                    </h2>
+                    <p className="text-body-sm text-on-surface-variant">
+                      O código único (DISC-XXXX) e a estrutura padrão (manual PDF, videoaula e quiz) são atribuídos automaticamente.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleCreateStandardCourse} className="flex flex-col gap-3.5">
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface">
+                        Nome da Disciplina
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourseTitle}
+                        onChange={(e) => setNewCourseTitle(e.target.value)}
+                        placeholder="Ex: Engenharia de Software Avançada"
+                        className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                        required
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface">
+                        Ementa / Descrição
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={newCourseDesc}
+                        onChange={(e) => setNewCourseDesc(e.target.value)}
+                        placeholder="Objetivos e tópicos principais da disciplina..."
+                        className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface">
+                        Docente / Coordenação
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourseInstructor}
+                        onChange={(e) => setNewCourseInstructor(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 rounded bg-primary hover:opacity-90 text-on-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer mt-1"
+                    >
+                      <Icon name="add" className="w-4 h-4" />
+                      <span>Gerar Disciplina pelo Modelo Padrão</span>
+                    </button>
+                  </form>
+                </div>
+
+                <div className="lg:col-span-7 flex flex-col gap-4">
+                  {courses.length === 0 ? (
+                    <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 text-body-md text-on-surface-variant">
+                      Nenhuma disciplina registada no momento. Utilize o formulário ao lado para criar uma nova disciplina.
+                    </div>
+                  ) : (
+                    courses.map((course) => {
+                      const isEditing = editingCourseId === course.id;
+                      return (
+                        <div
+                          key={course.id}
+                          className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-3.5"
+                        >
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2.5">
+                              <span className="px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">
+                                {course.code}
+                              </span>
+                              <span className="text-body-sm text-on-surface-variant tabular-nums">{course.createdAt}</span>
+                            </div>
+
+                            <div className="flex items-center gap-2 flex-wrap">
+                              {!isEditing && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPreviewCourseCode(course.code);
+                                    setAdminTab("previsualizacao");
+                                  }}
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary-container/60 text-on-primary-container text-label-md font-label hover:opacity-90 cursor-pointer"
+                                >
+                                  <Icon name="visibility" className="w-4 h-4" />
+                                  <span>Pré-Visualizar</span>
+                                </button>
+                              )}
+                              {isEditing ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSaveEditedCourse(course.id)}
+                                    className="px-3 py-1.5 rounded bg-success text-on-success text-label-md font-label hover:opacity-90 cursor-pointer"
+                                  >
+                                    Salvar
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={handleCancelEditCourse}
+                                    className="px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-label-md font-label text-on-surface-variant hover:bg-surface-container-low cursor-pointer"
+                                  >
+                                    Cancelar
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleStartEditCourse(course)}
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-label-md font-label text-on-surface hover:bg-surface-container-low cursor-pointer"
+                                  >
+                                    <Icon name="edit" className="w-4 h-4" />
+                                    <span>Editar</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteCourse(course)}
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-error-container text-on-error-container border border-outline-variant text-label-md font-label hover:opacity-90 cursor-pointer"
+                                  >
+                                    <Icon name="delete" className="w-4 h-4" />
+                                    <span>Eliminar</span>
+                                  </button>
+                                </>
+                              )}
+                            </div>
+                          </div>
+
+                          {isEditing ? (
+                            <div className="flex flex-col gap-3 pt-1">
+                              <div className="flex flex-col gap-1">
+                                <label className="font-label text-label-md text-on-surface-variant">
+                                  Título da Disciplina
+                                </label>
+                                <input
+                                  type="text"
+                                  value={editCourseDraft.title}
+                                  onChange={(e) =>
+                                    setEditCourseDraft((prev) => ({
+                                      ...prev,
+                                      title: e.target.value
+                                    }))
+                                  }
+                                  className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary"
+                                />
+                              </div>
+
+                              <div className="flex flex-col gap-1">
+                                <label className="font-label text-label-md text-on-surface-variant">
+                                  Descrição
+                                </label>
+                                <textarea
+                                  rows={2}
+                                  value={editCourseDraft.description}
+                                  onChange={(e) =>
+                                    setEditCourseDraft((prev) => ({
+                                      ...prev,
+                                      description: e.target.value
+                                    }))
+                                  }
+                                  className="w-full px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                                />
+                              </div>
+
+                              <div className="flex flex-col gap-1">
+                                <label className="font-label text-label-md text-on-surface-variant">
+                                  Coordenação / Docente
+                                </label>
+                                <input
+                                  type="text"
+                                  value={editCourseDraft.instructor}
+                                  onChange={(e) =>
+                                    setEditCourseDraft((prev) => ({
+                                      ...prev,
+                                      instructor: e.target.value
+                                    }))
+                                  }
+                                  className="w-full px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                                />
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col gap-1">
+                              <h3 className="font-title text-title-lg text-on-surface">{course.title}</h3>
+                              <p className="text-body-md text-on-surface-variant max-w-prose">{course.description}</p>
+                            </div>
+                          )}
+
+                          <div className="pt-1 flex flex-wrap gap-2 text-label-md font-label text-on-surface-variant tabular-nums">
+                            <span className="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant">
+                              {(course.materials || []).length} PDF(s)
+                            </span>
+                            <span className="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant">
+                              {(course.videos || []).length} Vídeo(s)
+                            </span>
+                            <span className="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant">
+                              {(course.quizzes || []).length} Quiz(zes)
+                            </span>
+                            <span className="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant">
+                              {(course.researchTasks || []).length} Pesquisa(s)
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Aba 2: Inserir & Atribuir Recursos */}
+            {adminTab === "conteudos" && (
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm max-w-2xl mx-auto w-full flex flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-headline text-headline-lg text-on-surface">
+                    Inserir e Atribuir Manualmente Recursos
+                  </h2>
+                  <p className="text-body-sm text-on-surface-variant leading-relaxed">
+                    Adicione videoaulas, materiais PDF, quizzes ou trabalhos de pesquisa e escolha se a atribuição é para todos os alunos ou apenas para códigos específicos.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-md border border-dashed border-primary bg-primary-container/20 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 text-label-md font-label text-primary">
+                      <Icon name="cloud_upload" className="w-4 h-4" />
+                      <span>Importar Recurso do Dispositivo</span>
+                    </span>
+                    {importedFileName && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md font-label">
+                        Importado: {importedFileName}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-body-sm text-on-surface-variant">
+                    Selecione um vídeo (MP4/WebM), manual/documento (PDF, Word, Excel, PowerPoint, TXT) ou ficheiro de quiz (JSON) para preencher e anexar automaticamente.
+                  </p>
+                  <input
+                    id="admin-import-resource-file"
+                    type="file"
+                    accept=".mp4,.webm,.ogg,.mov,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.json,video/*"
+                    onChange={handleImportResourceFile}
+                    className="w-full text-body-sm text-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-label-md file:font-label file:bg-primary file:text-on-primary hover:file:opacity-90 cursor-pointer"
+                  />
+                </div>
+
+                <form onSubmit={handleInsertManualResource} className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Disciplina
+                    </label>
+                    <select
+                      value={targetCourseCode}
+                      onChange={(e) => setTargetCourseCode(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    >
+                      {courses.map((c) => (
+                        <option key={c.id} value={c.code}>
+                          {c.code} — {c.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Tipo de Recurso
+                    </label>
+                    <select
+                      value={resourceType}
+                      onChange={(e) => setResourceType(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    >
+                      <option value="video">Videoaula</option>
+                      <option value="material">Material de Leitura / Apoio (PDF)</option>
+                      <option value="quiz">Quiz de Avaliação</option>
+                      <option value="pesquisa">Trabalho de Pesquisa</option>
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label text-label-md text-on-surface">
+                      Título do Recurso
+                    </label>
+                    <input
+                      type="text"
+                      value={resTitle}
+                      onChange={(e) => setResTitle(e.target.value)}
+                      placeholder="Ex: Aula Complementar 02"
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      required
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label className="font-label text-label-md text-on-surface">
+                      Destinatários da Tarefa / Recurso
+                    </label>
+                    <select
+                      value={assignToAll ? "all" : "specific"}
+                      onChange={(e) => {
+                        const isAll = e.target.value === "all";
+                        setAssignToAll(isAll);
+                        if (isAll) setAssignStudentCode("");
+                      }}
+                      className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    >
+                      <option value="all">Para Todos os Alunos</option>
+                      <option value="specific">Apenas Códigos Específicos (ALN-XXXX)</option>
+                    </select>
+
+                    {!assignToAll && (
+                      <div className="pt-1 flex flex-col gap-1">
+                        <label className="font-label text-label-md text-on-surface">
+                          Códigos dos Alunos Envolvidos (ALN-XXXX)
+                        </label>
+                        <input
+                          type="text"
+                          value={assignStudentCode}
+                          onChange={(e) => setAssignStudentCode(e.target.value)}
+                          placeholder="Ex: ALN-4821, ALN-1092"
+                          required={!assignToAll}
+                          className="w-full px-4 py-2.5 rounded border border-primary bg-primary-container/15 text-body-md text-on-surface focus:outline-none focus:border-primary"
+                        />
+                        <p className="text-body-sm text-on-surface-variant">
+                          Digite um ou mais códigos separados por vírgula ou espaço.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {resourceType !== "quiz" ? (
+                    <>
+                      <div className="flex flex-col gap-1.5">
+                        <label className="font-label text-label-md text-on-surface">
+                          {resourceType === "video"
+                            ? "URL do Vídeo (MP4)"
+                            : resourceType === "material"
+                            ? "Resumo / Conteúdo do Manual"
+                            : "Enunciado do Trabalho de Pesquisa"}
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={resDetail}
+                          onChange={(e) => setResDetail(e.target.value)}
+                          placeholder={
+                            resourceType === "video"
+                              ? "https://..."
+                              : "Descreva o conteúdo técnico ou instruções..."
+                          }
+                          className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                        />
+                      </div>
+
+                      <div className="flex flex-col gap-1.5">
+                        <label className="font-label text-label-md text-on-surface">
+                          {resourceType === "video"
+                            ? "Duração (ex: 20 min)"
+                            : resourceType === "material"
+                            ? "Nome do Arquivo PDF (ex: guia-tema.pdf)"
+                            : "Prazo de Entrega (AAAA-MM-DD)"}
+                        </label>
+                        <input
+                          type="text"
+                          value={resExtra}
+                          onChange={(e) => setResExtra(e.target.value)}
+                          className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-label text-label-md text-on-surface">Questão do Novo Quiz</span>
+                        {importedQuizQuestions.length > 1 && (
+                          <span className="text-label-md font-label text-primary">
+                            +{importedQuizQuestions.length - 1} questão(ões) extra(s) do JSON serão incluídas
+                          </span>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        value={q1Text}
+                        onChange={(e) => setQ1Text(e.target.value)}
+                        placeholder="Enunciado da pergunta..."
+                        className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface"
+                        required
+                      />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input
+                          type="text"
+                          value={q1OptA}
+                          onChange={(e) => setQ1OptA(e.target.value)}
+                          placeholder="Opção A"
+                          className="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface"
+                          required
+                        />
+                        <input
+                          type="text"
+                          value={q1OptB}
+                          onChange={(e) => setQ1OptB(e.target.value)}
+                          placeholder="Opção B"
+                          className="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface"
+                          required
+                        />
+                        <input
+                          type="text"
+                          value={q1OptC}
+                          onChange={(e) => setQ1OptC(e.target.value)}
+                          placeholder="Opção C"
+                          className="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface"
+                          required
+                        />
+                        <input
+                          type="text"
+                          value={q1OptD}
+                          onChange={(e) => setQ1OptD(e.target.value)}
+                          placeholder="Opção D"
+                          className="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface"
+                          required
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <label className="font-label text-label-md text-on-surface-variant">
+                          Alternativa Correta
+                        </label>
+                        <select
+                          value={q1Correct}
+                          onChange={(e) => setQ1Correct(Number(e.target.value))}
+                          className="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface w-fit"
+                        >
+                          <option value={0}>Opção A</option>
+                          <option value={1}>Opção B</option>
+                          <option value={2}>Opção C</option>
+                          <option value={3}>Opção D</option>
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded bg-primary hover:opacity-90 text-on-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+                  >
+                    <Icon name="save" className="w-4 h-4" />
+                    <span>Guardar Recurso</span>
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* Aba 3: Gestão e Correção de Trabalhos dos Estudantes */}
+            {adminTab === "trabalhos" && (
+              <div className="flex flex-col gap-5">
+                <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+                  <div className="flex items-start justify-between gap-3 flex-wrap">
+                    <div className="flex flex-col gap-1">
+                      <h2 className="font-headline text-headline-lg text-on-surface tabular-nums">
+                        Correção de Trabalhos dos Estudantes ({filteredSubmissions.length} de {submissions.length})
+                      </h2>
+                      <p className="text-body-sm text-on-surface-variant max-w-prose">
+                        Aceda aos trabalhos submetidos pelos estudantes (PDF, Word, Excel, PowerPoint e Imagem), inspecione os detalhes e registe a correção com nota e parecer.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 text-label-md font-label tabular-nums">
+                      <span className="px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant">
+                        Pendentes: {submissions.filter((s) => s.status !== "Avaliado").length}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant">
+                        Avaliados: {submissions.filter((s) => s.status === "Avaliado").length}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface-variant">
+                        Filtrar por Disciplina
+                      </label>
+                      <select
+                        value={submissionCourseFilter}
+                        onChange={(e) => setSubmissionCourseFilter(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                      >
+                        <option value="ALL">Todas as Disciplinas</option>
+                        {courses.map((c) => (
+                          <option key={c.id} value={c.code}>
+                            {c.code} — {c.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface-variant">
+                        Filtrar por Estado
+                      </label>
+                      <select
+                        value={submissionStatusFilter}
+                        onChange={(e) => setSubmissionStatusFilter(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                      >
+                        <option value="ALL">Todos os Estados</option>
+                        <option value="PENDING">Por Corrigir (Submetido)</option>
+                        <option value="GRADED">Avaliados</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label text-label-md text-on-surface-variant">
+                        Pesquisar Estudante ou Título
+                      </label>
+                      <div className="relative flex items-center">
+                        <Icon name="search" className="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none" />
+                        <input
+                          type="text"
+                          value={submissionSearchQuery}
+                          onChange={(e) => setSubmissionSearchQuery(e.target.value)}
+                          placeholder="Ex: ALN-4821 ou Relatório"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {filteredSubmissions.length === 0 ? (
+                  <div className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 text-body-md text-on-surface-variant">
+                    Nenhum trabalho encontrado com os filtros selecionados.
+                  </div>
+                ) : (
+                  filteredSubmissions.map((sub) => {
+                    const draft = gradingMap[sub.id] || {
+                      grade: sub.grade || "",
+                      feedback: sub.feedback || ""
+                    };
+                    const isInspecting = inspectingSubmissionId === sub.id;
+                    return (
+                      <div
+                        key={sub.id}
+                        className="bg-surface-container-lowest rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-3.5"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            <span className="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                              {sub.studentCode}
+                            </span>
+                            <span className="font-label text-label-md text-on-surface-variant tabular-nums">
+                              {sub.courseCode} • {sub.fileFormat}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setInspectingSubmissionId(isInspecting ? null : sub.id)
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-outline-variant bg-surface-container-low text-label-md font-label text-on-surface hover:bg-surface-container cursor-pointer"
+                            >
+                              <Icon name={isInspecting ? "visibility_off" : "folder_open"} className="w-4 h-4" />
+                              <span>{isInspecting ? "Ocultar Detalhes" : "Abrir Trabalho"}</span>
+                            </button>
+                            <span
+                              className={`px-3 py-1 rounded-full text-label-md font-label ${
+                                sub.status === "Avaliado"
+                                  ? "bg-success-container text-on-success-container"
+                                  : "bg-warning-container text-on-warning-container"
+                              }`}
+                            >
+                              {sub.status}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                          <h3 className="font-title text-title-lg text-on-surface">{sub.title}</h3>
+                          <p className="text-body-sm text-on-surface-variant tabular-nums">
+                            Disciplina: <strong>{sub.courseTitle || sub.courseCode}</strong> • Arquivo:{" "}
+                            <strong>{sub.fileName}</strong> • Enviado em {sub.submittedAt}
+                          </p>
+                          {sub.fileFormat === "Imagem" && sub.previewUrl && (
+                            <div className="pt-2">
+                              <img
+                                src={sub.previewUrl}
+                                alt={sub.title}
+                                className="max-h-48 rounded border border-outline-variant object-contain bg-surface-container-low"
+                              />
+                            </div>
+                          )}
+                          {sub.notes && (
+                            <p className="text-body-sm text-on-surface-variant mt-1">
+                              Observação do estudante: {sub.notes}
+                            </p>
+                          )}
+                          {sub.status === "Avaliado" && sub.grade && (
+                            <p className="text-label-md font-label text-success mt-1 tabular-nums">
+                              Nota atribuída: {sub.grade}
+                            </p>
+                          )}
+                        </div>
+
+                        {isInspecting && (
+                          <div className="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1.5 text-body-sm text-on-surface">
+                            <div className="font-title text-title-md text-on-surface">
+                              Ficha de Inspeção do Trabalho
+                            </div>
+                            <div className="tabular-nums">
+                              Estudante: <strong>{sub.studentCode}</strong>
+                            </div>
+                            <div>
+                              Disciplina: <strong>{sub.courseCode}</strong> —{" "}
+                              {sub.courseTitle || "Disciplina"}
+                            </div>
+                            <div>
+                              Ficheiro submetido: <strong>{sub.fileName}</strong> ({sub.fileFormat})
+                            </div>
+                            <div className="tabular-nums">Data/Hora de envio: {sub.submittedAt}</div>
+                            <div>
+                              Observações do estudante:{" "}
+                              {sub.notes ? sub.notes : "Sem observações adicionais."}
+                            </div>
+                            {sub.feedback && (
+                              <div>Parecer atual registado: {sub.feedback}</div>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                          <input
+                            type="text"
+                            value={draft.grade}
+                            onChange={(e) =>
+                              setGradingMap((prev) => ({
+                                ...prev,
+                                [sub.id]: { ...draft, grade: e.target.value }
+                              }))
+                            }
+                            placeholder="Nota de correção (ex: 18 / 20)"
+                            className="px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                          />
+                          <input
+                            type="text"
+                            value={draft.feedback}
+                            onChange={(e) =>
+                              setGradingMap((prev) => ({
+                                ...prev,
+                                [sub.id]: { ...draft, feedback: e.target.value }
+                              }))
+                            }
+                            placeholder="Parecer / correção para o estudante..."
+                            className="px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-sm text-on-surface focus:outline-none focus:border-primary"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleGradeSubmission(sub.id)}
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-success text-on-success text-label-md font-label hover:opacity-90 transition-colors duration-state-change cursor-pointer"
+                          >
+                            <Icon name="grading" className="w-4 h-4" />
+                            <span>Guardar Correção</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {/* Aba 4: Pré-Visualização Isolada do Estudante */}
+            {adminTab === "previsualizacao" && (
+              <div className="flex flex-col gap-6">
+                <div className="bg-surface-container-lowest rounded-lg border border-primary p-6 shadow-sm flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
+                    <span className="inline-block px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm w-fit">
+                      SIMULAÇÃO ISOLADA DO ESTUDANTE
+                    </span>
+                    <h2 className="font-headline text-headline-lg text-on-surface mt-1">
+                      Pré-Visualização na Resolução do Estudante
+                    </h2>
+                    <p className="text-body-sm text-on-surface-variant max-w-prose">
+                      Teste o fluxo real do estudante (leituras, vídeos, pesquisas, quiz sequencial até &ldquo;Conquistada&rdquo;, envio de trabalhos em documento ou imagem e boletim) sem alterar os dados oficiais.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="font-label text-label-md text-on-surface">
+                        Código de Estudante Simulado (ALN-XXXX)
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={previewStudentCode}
+                          onChange={(e) => setPreviewStudentCode(e.target.value.toUpperCase())}
+                          placeholder="ALN-4821"
+                          className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md font-semibold text-on-surface tabular-nums focus:outline-none focus:border-primary"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setPreviewStudentCode(generateStudentCode())}
+                          className="px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-low text-label-md font-label text-on-surface hover:bg-surface-container shrink-0 cursor-pointer"
+                        >
+                          Novo Código
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="font-label text-label-md text-on-surface">
+                        Disciplina em Simulação
+                      </label>
+                      <select
+                        value={previewCourseCode}
+                        onChange={(e) => setPreviewCourseCode(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:outline-none focus:border-primary"
+                      >
+                        {courses.map((c) => (
+                          <option key={c.id} value={c.code}>
+                            {c.code} — {c.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <StudentWorkspaceView
+                  studentCode={previewStudentCode || "ALN-4821"}
+                  courses={courses}
+                  submissions={combinedPreviewSubmissions}
+                  quizAttempts={combinedPreviewAttempts}
+                  selectedCourseCode={previewCourseCode}
+                  onSelectCourseCode={setPreviewCourseCode}
+                  isPreview={true}
+                  previewModeAll={previewModeAll}
+                  onTogglePreviewModeAll={() => setPreviewModeAll((v) => !v)}
+                  onSubmitWork={(newSub) =>
+                    setPreviewSubmissions((prev) => [newSub, ...prev])
+                  }
+                  onRecordQuizAttempt={(attemptRecord) =>
+                    setPreviewQuizAttempts((prev) => [attemptRecord, ...prev])
+                  }
+                  onResetPreview={() => {
+                    setPreviewSubmissions([]);
+                    setPreviewQuizAttempts([]);
+                  }}
+                />
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    function Root() {
+      const [appState, setAppState] = useState(() => safeLoadState());
+
+      useEffect(() => {
+        safeSaveState(appState);
+      }, [appState]);
+
+      // Reflete de imediato correções feitas noutro separador ou janela do mesmo aparelho.
+      useEffect(() => {
+        const onStorage = (e) => {
+          if (e.key !== STORAGE_KEY || e.newValue == null) return;
+          setAppState(safeLoadState());
+        };
+        window.addEventListener("storage", onStorage);
+        return () => window.removeEventListener("storage", onStorage);
+      }, []);
+
+      return (
+        <ErrorBoundary onResetState={() => setAppState(DEFAULT_STATE)}>
+          <AcademiaCoreApp state={appState} setState={setAppState} />
+        </ErrorBoundary>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<Root />);
+  </script>
+
+
+<!-- MELHORIAS: funções adicionais (não alteram o código original) -->
+<div id="mx-off" role="status">Sem ligação à internet.</div>
+<button type="button" class="mx-btn" id="mx-top">Voltar ao topo</button>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  addEventListener('scroll',function(){$('mx-top').style.display=scrollY>400?'block':'none'},{passive:true});
+  $('mx-top').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  function net(){$('mx-off').style.display=navigator.onLine?'none':'block'}
+  addEventListener('online',net); addEventListener('offline',net); net();
+})();
+</script>
+<style>
+ @media print{#mx-top,#mx-off{display:none!important}header{position:static!important}}
+</style>
+</body></html>

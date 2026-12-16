@@ -1,0 +1,6 @@
+{
+  "name": "Academia Core",
+  "description": "CDPEx — Plataforma online de preparação para os exames.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
